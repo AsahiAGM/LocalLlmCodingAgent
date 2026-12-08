@@ -87,6 +87,22 @@ The workflow must pause when:
 
 The system must not interpret silence as approval.
 
+### 2.5 Initial Execution Model
+
+The initial implementation must use sequential task execution.
+
+Only one task may be actively executing within a workflow at a time.
+
+The workflow may contain multiple tasks, including tasks that have dependencies or are independently executable. However, the Runtime must execute them sequentially according to the approved plan.
+
+The Runtime must not start another task while the current task is actively executing or awaiting a required verification, review, or approval.
+
+When a task is completed, failed, or otherwise terminated, PM determines the next valid task or workflow action.
+
+Parallel task execution is outside the scope of the initial implementation and may be introduced through a separately reviewed specification change.
+
+The workflow state represents the current lifecycle stage of the active task or the overall workflow operation when no task is actively executing.
+
 ## 3. Workflow Structure
 
 The standard development lifecycle is:
@@ -236,6 +252,77 @@ A terminal workflow must not resume through an ordinary state transition.
 
 A new workflow or an explicitly authorized recovery procedure is required.
 
+### 4.6 Allowed State Transitions
+
+The Runtime must enforce an explicit state transition policy.
+
+Only transitions listed in this section are permitted.
+
+#### 4.6.1 Standard Transitions
+
+| Current State | Next State | Conditions |
+|---|---|---|
+| `Idle` | `Analyzing` | A new user requirement is accepted |
+| `Analyzing` | `Planning` | Requirement analysis is sufficiently complete |
+| `Analyzing` | `WaitingForUser` | Material clarification is required |
+| `Planning` | `Preparing` | The development plan and task assignments are prepared |
+| `Planning` | `WaitingForUser` | User decision or approval is required |
+| `Preparing` | `Ready` | Required documentation, dependencies, approvals, and execution prerequisites are satisfied |
+| `Preparing` | `WaitingForUser` | Required user approval or clarification is pending |
+| `Ready` | `Implementing` | The Runtime authorizes execution of the selected task |
+| `Implementing` | `Verifying` | Implementation deliverables and required initial test evidence are available |
+| `Verifying` | `Implementing` | A defect requires Development correction |
+| `Verifying` | `Reviewing` | Mandatory verification conditions are satisfied |
+| `Reviewing` | `Implementing` | Review findings require implementation correction |
+| `Reviewing` | `Verifying` | Review findings require additional independent verification without further implementation |
+| `Reviewing` | `SynchronizingDocumentation` | Required review conditions are satisfied |
+| `SynchronizingDocumentation` | `EvaluatingCompletion` | Required documentation updates are completed |
+| `EvaluatingCompletion` | `Ready` | Another task is ready for execution |
+| `EvaluatingCompletion` | `Planning` | Additional planning or task decomposition is required |
+| `EvaluatingCompletion` | `Completed` | All workflow completion conditions are satisfied |
+
+#### 4.6.2 Interruption Transitions
+
+Any non-terminal state may transition to `WaitingForUser` when user input or approval is required.
+
+Any non-terminal state may transition to `Blocked` when an unresolved condition prevents safe progression.
+
+The Runtime must preserve the state from which the interruption occurred.
+
+After the blocking condition or approval requirement is resolved, the Runtime may restore the previous state only after validating that its prerequisites remain satisfied.
+
+#### 4.6.3 Failure and Cancellation Transitions
+
+Any non-terminal state may transition to `Cancelled` when cancellation is authorized.
+
+Any non-terminal state may transition to `Failed` when an unrecoverable workflow-level failure occurs.
+
+A task-level failure must not automatically cause a workflow-level transition to `Failed`.
+
+Task failure handling is defined in Section 5.3.
+
+#### 4.6.4 Invalid Transitions
+
+Any transition not explicitly permitted by this section must be rejected.
+
+The Runtime must record:
+
+- Requested transition.
+- Current state.
+- Requesting agent or system component.
+- Rejection reason.
+- Relevant workflow and task identifiers.
+
+The LLM must not bypass transition validation by requesting a different state directly.
+
+#### 4.6.5 Terminal State Restrictions
+
+`Completed`, `Failed`, and `Cancelled` are terminal states.
+
+Ordinary workflow execution must not transition out of a terminal state.
+
+Any recovery requiring a new execution must create a new workflow or use a separately authorized recovery procedure.
+
 ## 5. Task States
 
 Task status must be managed independently from workflow state.
@@ -281,6 +368,39 @@ A task may be marked `Completed` only when:
 - PM has accepted the available evidence.
 
 Not every task requires every verification stage. The task assignment must explicitly define applicable requirements and justified exceptions.
+
+### 5.3 Task Failure and Recovery
+
+Task failure and workflow failure must be treated as separate conditions.
+
+A task may enter `Failed` when its assigned objective cannot be completed under the current conditions.
+
+Task failure does not automatically terminate the entire workflow.
+
+When a task fails, PM must evaluate:
+
+- The failure reason.
+- Whether the task is mandatory.
+- Whether dependent tasks are affected.
+- Whether an alternative implementation or task decomposition is possible.
+- Whether the workflow can continue safely.
+
+The Runtime must enforce the following behavior:
+
+1. A failed task must not be treated as completed.
+2. Tasks with unsatisfied mandatory dependencies must not start.
+3. Independent tasks may remain eligible for execution.
+4. PM must determine whether to retry, revise, replace, defer, or abandon the failed task.
+5. Any decision to abandon a mandatory task must be escalated for user approval when required by the Project Charter or applicable policies.
+6. The failure and its impact must remain recorded.
+
+A workflow may continue after a task failure only when PM has established that the remaining tasks can proceed without violating mandatory dependencies or completion requirements.
+
+If a failed task prevents further progress, the workflow must enter `Blocked`.
+
+The workflow may enter `Failed` only when the workflow as a whole cannot continue due to an unrecoverable process, system, or execution failure.
+
+A workflow must not enter `Completed` while any mandatory task remains failed or unresolved.
 
 ## 6. Standard Workflow Transitions
 
@@ -576,7 +696,7 @@ Approval applies only to the action and scope described in the request.
 
 A material change to the proposed action requires a new approval request.
 
-### 8.4 Resumption
+### 8.4 Resumption and Rejection Handling
 
 After the user responds, the Runtime must:
 
@@ -584,9 +704,34 @@ After the user responds, the Runtime must:
 2. Record the decision.
 3. Update the pending approval record.
 4. Verify that the conditions for resumption are satisfied.
-5. Resume from the appropriate workflow state.
+5. Determine the appropriate next workflow action.
+
+The Runtime must handle approval outcomes as follows:
+
+| Outcome | Required Behavior |
+|---|---|
+| `Approved` | Authorize only the action and scope specified in the approval request. Resume the interrupted workflow when prerequisites remain satisfied. |
+| `Rejected` | Do not execute the proposed action. Return the decision to PM for evaluation of alternatives or task cancellation. |
+| `More Information Required` | Keep the workflow in `WaitingForUser` until the required information is obtained. |
+| `Cancelled` | Cancel the relevant pending operation or workflow according to the scope of the cancellation. |
+
+A rejected approval must not be interpreted as permission to perform an alternative action.
+
+PM must determine whether to:
+
+- Propose a revised action.
+- Replan the affected task.
+- Remove or defer an optional task.
+- Request a new user decision.
+- Cancel the affected task or workflow.
+
+When an approval is rejected, the workflow must remain paused until PM has established a valid next action.
+
+The Runtime must not automatically resume the previously interrupted operation after rejection.
 
 The workflow must not restart from the beginning unless explicitly required.
+
+The previous workflow state must be restored only when the approved or otherwise authorized continuation remains valid.
 
 ## 9. Failure and Recovery
 
@@ -710,6 +855,41 @@ A workflow may enter `Completed` only when:
 If a requirement cannot be fulfilled, PM must report the reason and impact.
 
 A partial result must not be presented as complete.
+
+### 12.1 Mandatory and Optional Tasks
+
+The approved development plan must distinguish mandatory tasks from optional tasks.
+
+A workflow may enter `Completed` when:
+
+- All mandatory tasks have been completed.
+- All mandatory dependencies have been satisfied.
+- All required acceptance criteria have been evaluated.
+- Any optional tasks that were not executed are explicitly identified.
+- The omission of optional tasks does not violate the initial user requirement or approved completion conditions.
+- PM has accepted the completion evidence.
+
+An optional task must not be silently omitted.
+
+If a task originally classified as optional becomes necessary to satisfy a mandatory requirement, it must be reclassified through the applicable planning and approval process.
+
+A failed mandatory task prevents workflow completion unless an authorized requirement change explicitly changes its mandatory status or removes the affected requirement.
+
+### 12.2 Workflow Failure and Partial Completion
+
+A workflow that cannot satisfy its mandatory completion conditions must not enter `Completed`.
+
+If execution must stop while some tasks remain incomplete, PM must report:
+
+- Completed tasks.
+- Failed tasks.
+- Blocked tasks.
+- Unexecuted tasks.
+- Requirements that remain unsatisfied.
+- Known limitations.
+- The reason further progress is not possible.
+
+The workflow must distinguish successful completion from partial completion and unrecoverable failure.
 
 ## 13. Workflow Auditability
 
