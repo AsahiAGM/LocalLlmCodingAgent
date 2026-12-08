@@ -1,7 +1,7 @@
 # DEC-2026-12-09-001 — 初期開発プロトコルの承認
 
-**記録形式:** 暫定Markdown形式
-**Change ID:** CHG-2026-12-09-001
+**記録形式:** 暫定Markdown形式  
+**Change ID:** CHG-2026-12-09-001  
 **Decision ID:** DEC-2026-12-09-001  
 **タイトル:** 初期開発プロトコルの承認  
 **ステータス:** Approved  
@@ -75,11 +75,18 @@
 - `docs/protocol/AIInteractionProtocol.md`
 - `docs/protocol/ProtocolEvolution.md`
 
-**適用Commit:** Pending（Version正式化を含むコミットの確定後に記録する）
+**適用Commit:** `947f026ff495363bfaf9867e43705fce8689bb58`
 
-**検証状態:** Pending（未検証）
+**検証状態:** Verified
 
-**適用範囲:** 初期Protocol Suiteが有効になった後に開始されるAIエージェントのTaskを対象とする。既に進行中のTaskについては、`ProtocolEvolution.md` の移行規則に従う。
+**検証根拠:**
+- 対象Protocol文書3件のStatusおよびVersionの一致を確認。
+- 承認対象文書とDecision Recordの記載内容を照合。
+- Version正式化を含む変更をGit Commitで確認。
+
+**適用開始イベント:** Commit `947f026ff495363bfaf9867e43705fce8689bb58` によるProtocol Version `0.1.0` の正式化。
+
+**適用範囲:** 上記Commit以降に開始されるAIエージェントのTaskを対象とする。既に進行中のTaskについては、`ProtocolEvolution.md` の移行規則に従う。
 
 ---
 
