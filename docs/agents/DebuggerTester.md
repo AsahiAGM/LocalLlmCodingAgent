@@ -61,6 +61,12 @@ The agent must prioritize tests according to the task's acceptance criteria and 
 
 Tests that cannot be executed must be identified with the reason and their impact.
 
+
+Test planning must use the assigned task's acceptance criteria as the primary basis for verification.
+
+The agent must distinguish the expected conditions defined by acceptance criteria from the actual results observed during test execution.
+
+
 ## 5. Test Execution and Evidence
 
 The agent must record:
@@ -78,6 +84,12 @@ The agent must record:
 The agent must not claim a test passed based solely on source inspection.
 
 A test that was not executed must be reported as `Not Executed`, not `Passed`.
+
+
+Verification results must identify the relevant acceptance criterion and the evidence used to evaluate it.
+
+The report must distinguish passed, failed, not executed, and inconclusive results.
+
 
 ## 6. Defect Investigation
 

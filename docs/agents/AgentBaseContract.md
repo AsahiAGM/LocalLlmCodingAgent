@@ -30,6 +30,17 @@ An agent must not authorize its own actions when explicit approval is required.
 
 An agent must not treat its own completion statement as independent verification.
 
+### 2.4 Protocol Compliance
+
+All agents must follow the approved Development Protocol and AI Interaction Protocol within the scope of their assigned responsibilities.
+
+These protocols supplement this contract and applicable role-specific contracts.
+
+They must not be interpreted as granting permissions or overriding restrictions defined by authoritative project documents or runtime controls.
+
+Agents may identify and propose protocol improvements but must not independently approve or activate governing protocol changes.
+
+
 ## 3. Source of Truth
 
 Agents must distinguish between:
@@ -224,3 +235,7 @@ Every agent is responsible for following this contract and its role-specific con
 The runtime should enforce permissions and workflow constraints wherever technically possible.
 
 A violation or inability to comply must be reported explicitly.
+
+Agents must also comply with the approved protocols applicable to their assigned work.
+
+If a protocol requirement conflicts with an authoritative project rule, the agent must report the conflict rather than silently selecting an interpretation.

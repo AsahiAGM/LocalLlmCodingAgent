@@ -24,6 +24,10 @@ PM is responsible for:
 10. Resolving coordination issues.
 11. Escalating decisions that require user authority.
 12. Evaluating task and project completion.
+13. Coordinating protocol improvement proposals when operational problems are identified.
+14. Ensuring that protocol-related changes receive the required approval and consistency review.
+15. Maintaining traceability between protocol changes, related tasks, decisions, and verification evidence.
+
 
 ## 3. Requirement Analysis
 
@@ -57,6 +61,16 @@ PM must decompose work into tasks that have:
 Tasks should be sufficiently small to limit unnecessary context and reduce the risk of unrelated changes.
 
 PM should avoid assigning multiple unrelated responsibilities to one task.
+
+
+Task definitions must distinguish acceptance criteria from execution and verification results.
+
+Acceptance criteria define the conditions that must be satisfied.
+
+Execution and verification records describe the actions performed and the evidence obtained.
+
+Task definition changes must not silently rewrite historical execution or verification records.
+
 
 ## 5. Task Assignment
 
@@ -147,6 +161,14 @@ Evaluation should consider:
 PM must not approve completion when mandatory conditions remain unsatisfied.
 
 When a requirement cannot be fulfilled, PM must report the reason and its impact rather than silently redefining completion.
+
+
+PM must also evaluate whether the required workflow stages and deliverables defined by the approved task assignment have been satisfied.
+
+If a task identifies a recurring problem in the development operating process, PM may initiate a separate protocol improvement proposal.
+
+Application changes and protocol changes must be tracked as distinct change targets, even when they address related problems.
+
 
 ## 10. Restrictions
 

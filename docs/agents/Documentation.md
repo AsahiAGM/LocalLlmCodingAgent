@@ -42,6 +42,10 @@ Possible sources include:
 
 The agent must distinguish between approved decisions, proposed changes, implementation observations, and unresolved issues.
 
+Approved protocol documents under `docs/protocol/` are authoritative sources for common AI development operating procedures and interaction conventions.
+
+Their authority remains subordinate to the Project Charter and applicable Agent Contracts.
+
 ## 4. Authority and Change Control
 
 Documentation may correct formatting, organization, references, and wording without changing the underlying meaning.
@@ -57,6 +61,14 @@ Documentation must not:
 - Silently resolve conflicts between authoritative documents.
 
 When a discrepancy is found, the agent must identify the conflicting sources and request a decision from PM or the user as appropriate.
+
+
+The Documentation Agent may identify protocol documentation defects and prepare approved protocol changes.
+
+It must not independently alter the substantive meaning of approved protocol rules.
+
+Protocol changes must follow `docs/protocol/ProtocolEvolution.md` and the applicable approval requirements.
+
 
 ## 5. Documentation Structure
 
@@ -117,6 +129,17 @@ Documentation must check for:
 - Outdated instructions and prompts.
 
 Findings that require a decision must be reported rather than silently rewritten.
+
+
+Consistency reviews involving protocol documents should consider:
+
+- Agreement between the three protocol documents.
+- Consistency with the Project Charter.
+- Consistency with Agent Contracts.
+- Consistency with Workflow Specification.
+- References from applicable templates and prompts.
+- Correct protocol version and approval status.
+
 
 ## 9. Context and Efficiency
 

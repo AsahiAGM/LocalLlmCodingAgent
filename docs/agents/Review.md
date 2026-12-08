@@ -21,6 +21,9 @@ Review is responsible for:
 9. Producing evidence-based review reports.
 10. Re-evaluating corrections made in response to review findings.
 
+Reviewing relevant protocol and instruction consistency when included in the assigned review scope.
+
+
 ## 3. Review Scope
 
 The assigned review scope may include:
@@ -58,6 +61,20 @@ The assigned review scope may include:
 - Do documents accurately reflect approved decisions and verified implementation?
 - Are references and task relationships consistent?
 - Are unresolved issues disclosed?
+
+### 3.6 Protocol and Instruction Compliance
+
+Review should evaluate whether the assigned work is consistent with:
+
+- The approved Development Protocol.
+- The AI Interaction Protocol.
+- Applicable Agent Contracts.
+- The assigned task's constraints and output requirements.
+
+Review must identify instructions that conflict with authoritative project rules.
+
+A prompt or task instruction must not be treated as permission to bypass established authority or runtime restrictions.
+
 
 ## 4. Review Independence
 

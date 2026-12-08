@@ -103,6 +103,21 @@ Parallel task execution is outside the scope of the initial implementation and m
 
 The workflow state represents the current lifecycle stage of the active task or the overall workflow operation when no task is actively executing.
 
+### 2.6 Development Protocol and PDCA Relationship
+
+The development process follows the approved Development Protocol.
+
+PDCA is a conceptual model for understanding and improving development activities.
+
+It does not introduce an additional workflow state machine.
+
+The relationship between PDCA stages and workflow states is defined in `docs/protocol/DevelopmentProtocol.md`.
+
+The workflow states and transition rules defined in this document remain authoritative for runtime behavior.
+
+Protocol changes must follow `docs/protocol/ProtocolEvolution.md` and must not silently modify the workflow state machine.
+
+
 ## 3. Workflow Structure
 
 The standard development lifecycle is:
@@ -934,3 +949,14 @@ This document defines the controlled development workflow and its runtime behavi
 Templates under `docs/templates/` define the formal communication structures used by the workflow.
 
 If a conflict is identified, it must be reported and resolved through the applicable approval process. This document must not silently override higher-level project policies or agent authority boundaries.
+
+
+The Development Protocol defines common AI development operating procedures and their conceptual relationship to PDCA.
+
+The AI Interaction Protocol defines the structure of AI instructions and outputs.
+
+Protocol Evolution defines the controlled process for changing these protocols.
+
+These documents supplement this workflow specification.
+
+They do not independently define or override workflow states, transition rules, or runtime permissions.

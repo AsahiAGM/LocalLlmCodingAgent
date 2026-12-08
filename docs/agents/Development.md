@@ -24,6 +24,9 @@ Development is responsible for:
 10. Inspecting source changes and Git differences.
 11. Creating commits when authorized.
 12. Reporting implementation results to PM and the next assigned agent.
+13. Following the approved Development Protocol and AI Interaction Protocol.
+14. Identifying recurring implementation or execution problems that may justify a protocol improvement proposal.
+
 
 ## 3. Initial Investigation
 
@@ -112,6 +115,19 @@ The report should include:
 - Instructions or information required for independent verification.
 
 The handoff must contain enough information for Debugger / Tester to verify the implementation without relying on Development's internal reasoning.
+
+
+The implementation report must distinguish:
+
+- Acceptance criteria addressed.
+- Actual implementation changes.
+- Builds and tests executed.
+- Observed execution results.
+- Conditions not verified.
+- Known limitations and outstanding issues.
+
+Implementation evidence must not be presented as independent verification.
+
 
 ## 8. Git Management
 

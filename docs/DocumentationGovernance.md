@@ -85,7 +85,10 @@ LocalLlmCodingAgent/
 │   │   ├── DebuggerTester.md
 │   │   ├── Review.md
 │   │   └── Documentation.md
-│   │
+│   ├── protocol/
+│   │   ├── DevelopmentProtocol.md
+│   │   ├── AIInteractionProtocol.md
+│   │   └── ProtocolEvolution.md
 │   ├── architecture/
 │   │
 │   ├── requirements/
@@ -330,6 +333,24 @@ Prompts are not independent sources of project policy.
 
 If a prompt conflicts with an approved contract or project policy, the conflict must be reported and resolved. The prompt must not silently override the authoritative document.
 
+
+### 3.12 Protocol Documentation
+
+The `docs/protocol/` directory contains the common operating protocols governing AI development activities.
+
+It includes:
+
+- `DevelopmentProtocol.md`: Common AI development operating procedures.
+- `AIInteractionProtocol.md`: Standard instruction and output structures for AI agents.
+- `ProtocolEvolution.md`: Procedures for proposing, approving, applying, and verifying protocol changes.
+
+These documents define AI operating rules within the authority established by the Project Charter and Agent Contracts.
+
+They must not independently grant execution permissions or override runtime enforcement.
+
+Protocol changes must follow the approval and recordkeeping procedures defined by this document.
+
+
 ## 4. Information Authority and Conflict Resolution
 
 ### 4.1 Different Sources of Authority
@@ -348,6 +369,9 @@ Project information has different authoritative sources depending on the questio
 | Test and verification results | Executed test evidence and formal reports |
 | Historical development activity | Task reports, commits, and archived records |
 | Agent execution instructions | Applicable prompts, subject to authoritative contracts and runtime enforcement |
+|Common AI development operating procedures	| Approved documents under docs/protocol/ |
+|AI instruction and output conventions	| docs/protocol/AIInteractionProtocol.md |
+|Protocol change procedures	| docs/protocol/ProtocolEvolution.md |
 
 No single document is authoritative for every type of information.
 
@@ -370,6 +394,14 @@ When conflicting information is found:
 7. Update or reference dependent documents as necessary.
 
 Agents must not silently resolve material conflicts by selecting whichever source is most convenient.
+
+
+Protocol documents must be interpreted within the authority established by the Project Charter and Agent Contracts.
+
+A protocol instruction must not be used to override project-wide policies, agent permissions, or runtime restrictions.
+
+Conflicts involving protocol documents must be evaluated through the applicable approval process.
+
 
 ### 4.3 Documentation and Implementation Disagreement
 
@@ -441,6 +473,12 @@ The following changes require explicit approval from the appropriate authority:
 Routine corrections to formatting, spelling, broken references, and non-semantic organization do not require a new policy decision.
 
 The Documentation Agent must not interpret editorial authority as permission to change substantive meaning.
+
+Changes to approved Development Protocol rules, AI Interaction Protocol rules, or other governing AI operating policies require explicit approval from the appropriate authority.
+
+Protocol changes must follow `docs/protocol/ProtocolEvolution.md`.
+
+Routine editorial corrections that do not change approved meaning remain subject to the ordinary documentation maintenance procedure.
 
 ## 6. Document Lifecycle and Status
 
@@ -695,3 +733,12 @@ Agent Contracts define the responsibilities and restrictions of individual agent
 This document defines how project documentation is organized and maintained.
 
 If a conflict is identified, the conflict must be reported and resolved through the applicable approval process. This document must not be used to silently override the Project Charter or Agent Contracts.
+
+
+The Development Protocol defines common operating procedures for AI agents.
+
+The AI Interaction Protocol defines common instruction and output conventions.
+
+Protocol Evolution defines the controlled process for changing these protocols.
+
+These documents supplement the Project Charter and Agent Contracts and do not override their authority.

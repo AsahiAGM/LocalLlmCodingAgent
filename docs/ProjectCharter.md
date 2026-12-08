@@ -230,6 +230,23 @@ Project documentation is the authoritative source for approved project requireme
 
 Implementation evidence may demonstrate that the current source code differs from the documentation. Such discrepancies must be reported and resolved rather than silently ignored.
 
+
+### 7.4 AI Development Protocol
+
+AI agents must follow the approved Development Protocol and AI Interaction Protocol when performing development activities.
+
+These protocols define common AI operating procedures, instruction structures, and output requirements.
+
+They supplement this charter and the applicable Agent Contracts.
+
+They do not independently grant permissions, override user authority, or replace runtime enforcement.
+
+The Development Protocol applies to AI agents. It does not impose the same operational procedure on the human user.
+
+AI agents may propose improvements to governing protocols but must not independently approve or activate such changes.
+
+Protocol changes must follow the approval and change-management procedures defined in `docs/protocol/ProtocolEvolution.md`.
+
 ## 8. Execution and Security Principles
 
 ### 8.1 Command Execution
@@ -380,3 +397,7 @@ Technical architecture is defined in the applicable architecture documentation.
 Development priorities and task status are maintained in the project planning documents.
 
 If a conflict is found between this charter and another project document, the conflict must be reported and resolved through an explicit documentation decision. Agents must not silently choose whichever document is more convenient.
+
+AI development operating procedures and interaction conventions are defined in `docs/protocol/`.
+
+These documents supplement the Project Charter and Agent Contracts and must not override their authority.
