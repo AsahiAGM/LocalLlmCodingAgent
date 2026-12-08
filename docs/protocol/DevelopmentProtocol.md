@@ -3,7 +3,7 @@
 **Status:** Approved  
 **Document Type:** AI Development Operating Protocol  
 **Location:** `docs/protocol/DevelopmentProtocol.md`  
-**Protocol Version:** Proposed — `0.1.0`
+**Protocol Version:** `0.1.0`
 
 ## 1. Purpose
 

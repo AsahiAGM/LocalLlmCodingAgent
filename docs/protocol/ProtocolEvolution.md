@@ -3,7 +3,7 @@
 **Status:** Approved 
 **Document Type:** Protocol Change Governance  
 **Location:** `docs/protocol/ProtocolEvolution.md`  
-**Protocol Version:** Proposed — `0.1.0`
+**Protocol Version:** `0.1.0`
 
 ## 1. Purpose
 

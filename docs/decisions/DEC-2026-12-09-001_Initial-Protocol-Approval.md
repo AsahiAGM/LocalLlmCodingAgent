@@ -1,6 +1,7 @@
 # DEC-2026-12-09-001 — 初期開発プロトコルの承認
 
-**記録形式:** 暫定Markdown形式  
+**記録形式:** 暫定Markdown形式
+**Change ID:** CHG-2026-12-09-001
 **Decision ID:** DEC-2026-12-09-001  
 **タイトル:** 初期開発プロトコルの承認  
 **ステータス:** Approved  
@@ -31,6 +32,10 @@
 - **適用範囲:** AIエージェントを対象とする。人間側に同一の運用手順を義務づけない。
 - **プロセス評価:** 評価対象とその定義を先行して整備する。数値測定や評価システムの実装は後段階とする。
 - **Version管理:** `ProtocolEvolution.md` に定めた変更管理手順に従う。
+
+本決定は、変更記録 `CHG-2026-12-09-001` に対応する初期Protocol Suiteの承認決定である。
+
+本変更の正式な承認記録は、本Decision Record `DEC-2026-12-09-001` とする。
 
 ## 4. 決定理由
 
@@ -70,7 +75,7 @@
 - `docs/protocol/AIInteractionProtocol.md`
 - `docs/protocol/ProtocolEvolution.md`
 
-**適用Commit:** 承認状態のメタデータおよび本Decision Recordをコミットした後に記録する。
+**適用Commit:** Pending（Version正式化を含むコミットの確定後に記録する）
 
 **検証状態:** Pending（未検証）
 
