@@ -340,6 +340,7 @@ Project information has different authoritative sources depending on the questio
 |---|---|
 | Project purpose and high-level policy | Project Charter |
 | Agent responsibilities and restrictions | Agent Contracts |
+| Documentation structure and management procedures | Documentation Governance |
 | Approved technical architecture | Architecture documents and approved decision records |
 | Approved expected behavior | Requirements documents and approved decisions |
 | Current development priorities | Active planning documents and approved task assignments |
@@ -349,6 +350,12 @@ Project information has different authoritative sources depending on the questio
 | Agent execution instructions | Applicable prompts, subject to authoritative contracts and runtime enforcement |
 
 No single document is authoritative for every type of information.
+
+The Project Charter defines the project's overall purpose, goals, principles, and high-level governance.
+
+Documentation Governance supplements the Project Charter by defining concrete rules within the scope of documentation management. It must not independently modify or override the Project Charter's project-wide principles or policies.
+
+When the scope of these documents overlaps, agents must identify the relevant responsibilities and authority of each document. If the overlap creates a material ambiguity or conflict that cannot be resolved by their defined scopes, the issue must be escalated to PM and, where user authority is required, submitted to the user for a decision.
 
 ### 4.2 Conflict Handling
 
@@ -387,7 +394,7 @@ The resolution must preserve the distinction between intended behavior and actua
 
 ### 5.1 Documentation Agent
 
-Documentation is responsible for:
+The Documentation Agent is responsible for:
 
 - Maintaining the documentation structure.
 - Applying approved documentation changes.
@@ -397,7 +404,7 @@ Documentation is responsible for:
 - Reporting conflicts and documentation risks.
 - Maintaining historical records appropriately.
 
-Documentation may make editorial and organizational changes when they do not alter approved meaning.
+The Documentation Agent may make editorial and organizational changes when they do not alter approved meaning.
 
 ### 5.2 PM
 
@@ -435,9 +442,47 @@ Routine corrections to formatting, spelling, broken references, and non-semantic
 
 The Documentation Agent must not interpret editorial authority as permission to change substantive meaning.
 
-## 6. Document Lifecycle
+## 6. Document Lifecycle and Status
 
-Documents should follow a controlled lifecycle.
+Document approval and document operational status are separate concepts.
+
+Approval status indicates whether the document's contents have received the required authorization.
+
+Operational status indicates whether the document is currently applicable or active within the project.
+
+These statuses must not be treated as interchangeable.
+
+### 6.1 Approval Status
+
+Documents and document changes should use the following approval statuses where applicable:
+
+- **Proposed**: A change or document has been suggested but has not been accepted.
+- **Draft**: The document is being prepared or revised and has not yet received required approval.
+- **Under Review**: The document is undergoing the applicable review or approval process.
+- **Approved**: The document or change has received the required approval.
+- **Rejected**: The proposed document or change has not been approved.
+- **Not Applicable**: Formal approval is not required for the document's purpose.
+
+A document that requires approval must not be treated as approved before the appropriate authority has granted it.
+
+### 6.2 Operational Status
+
+Documents should use the following operational statuses where applicable:
+
+- **Active**: The document currently applies and is maintained as part of the active project documentation.
+- **Inactive**: The document is retained but is not currently applicable or used as an active instruction.
+- **Superseded**: The document has been replaced by a newer authoritative document or revision.
+- **Archived**: The document has been moved to historical storage and is no longer part of active documentation.
+
+A document may be approved but inactive, superseded, or archived.
+
+A document may also be active without requiring formal approval, provided its purpose and authority do not require such approval.
+
+A rejected proposal must not be used as an active project instruction.
+
+### 6.3 Document Creation and Revision
+
+A new document or substantive revision should follow the applicable process:
 
 ```text
 Proposed
@@ -448,44 +493,51 @@ Draft
    v
 Review / Approval
    |
-   v
-Approved or Active
+   +---- Rejected
    |
-   +---- Updated through controlled revision
+   v
+Approved
+   |
+   v
+Active (when applicable)
+   |
+   +---- Revised through controlled updates
    |
    v
 Superseded or Archived
 ```
 
-Not every document requires formal approval.
+Not every document requires every stage.
 
-The required approval level depends on the document's purpose and impact.
+The required process depends on the document's purpose, authority, and impact.
 
-### 6.1 Proposed
+### 6.4 Proposed
 
 A document or change has been identified but has not yet been drafted or accepted.
 
 Proposals must not be treated as active instructions.
 
-### 6.2 Draft
+### 6.5 Draft
 
 The document is being prepared or revised.
 
 A draft must be clearly identified as unapproved when its contents could otherwise be mistaken for an active decision or policy.
 
-### 6.3 Review and Approval
+### 6.6 Review and Approval
 
 Documents affecting project policy, architecture, requirements, or agent authority must undergo the applicable review and approval process.
 
 The approval authority must be identifiable.
 
-### 6.4 Approved or Active
+### 6.7 Approved and Active
 
-The document represents the currently accepted information within its defined scope.
+An approved document represents accepted information within its defined scope.
+
+An approved document becomes active when it is designated as currently applicable.
 
 Approved documents remain subject to controlled revision.
 
-### 6.5 Superseded or Archived
+### 6.8 Superseded and Archived
 
 A document becomes superseded when a newer approved document replaces its authority.
 
