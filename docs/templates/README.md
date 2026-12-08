@@ -35,6 +35,7 @@ If a template conflicts with an authoritative document, the authoritative docume
 | `DocumentationReport.md` | Documentation | PM | Documentation changes and consistency results |
 | `ApprovalRequest.md` | Requesting Agent / PM | User or Authorized Decision Maker | Request for an explicit decision |
 | `CompletionReport.md` | PM | User / Project Records | Overall task completion evaluation |
+| `ProtocolChangeProposal.md` | PM / Authorized Proposing Agent | User | Formal proposal for changes to AI operating protocols |
 
 The primary author and recipient may differ when a task explicitly assigns another authorized arrangement.
 
