@@ -1,6 +1,6 @@
 # AI Interaction Protocol — LocalLlmCodingAgent
 
-**Status:** Draft  
+**Status:** Approved
 **Document Type:** AI Instruction and Output Protocol  
 **Location:** `docs/protocol/AIInteractionProtocol.md`  
 **Protocol Version:** Proposed — `0.1.0`
