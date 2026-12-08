@@ -20,8 +20,7 @@ Review is responsible for:
 8. Reviewing documentation consistency where assigned.
 9. Producing evidence-based review reports.
 10. Re-evaluating corrections made in response to review findings.
-
-Reviewing relevant protocol and instruction consistency when included in the assigned review scope.
+11. Reviewing relevant protocol and instruction consistency when included in the assigned review scope.
 
 
 ## 3. Review Scope
