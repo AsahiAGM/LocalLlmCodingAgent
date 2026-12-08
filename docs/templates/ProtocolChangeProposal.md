@@ -13,7 +13,8 @@
 - **Created:** [Required]
 - **Last Updated:** [Required]
 - **Approval Status:** Proposed / Draft / Under Review / Approved / Rejected / Withdrawn
-- **Verification Status:** Not Started / In Progress / Verified / Partially Verified / Not Verified / Verification Blocked
+- **Verification Progress:** Not Started / In Progress / Completed / Blocked
+- **Verification Result:** Not Verified / Verified / Partially Verified / Verification Blocked
 - **Related Task IDs:** [Conditional]
 - **Related Decision IDs:** [Conditional]
 - **Related Change IDs:** [Conditional]
