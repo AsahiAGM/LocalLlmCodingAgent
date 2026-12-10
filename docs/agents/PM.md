@@ -145,21 +145,37 @@ PM must not treat an agent's self-reported success as sufficient proof of indepe
 
 PM is responsible for evaluating task status and determining the next valid workflow step.
 
-PM must distinguish:
+PM must manage Task statuses according to the Task lifecycle defined in `docs/architecture/WorkflowSpecification.md`.
 
-- Not Started.
-- In Progress.
-- Blocked.
-- Awaiting Review.
-- Awaiting Verification.
-- Awaiting User Approval.
-- Completed.
-- Failed.
-- Cancelled.
+The supported Task statuses are:
 
-These are conceptual task statuses. The runtime may define a more detailed state machine.
+- `PendingRegistration`
+- `ReadyForAssignment`
+- `NotStarted`
+- `InProgress`
+- `Blocked`
+- `AwaitingVerification`
+- `AwaitingReview`
+- `AwaitingUserApproval`
+- `Completed`
+- `Failed`
+- `Cancelled`
 
-PM must not manually bypass protected runtime transitions.
+PM must distinguish the following initial lifecycle stages:
+
+- `PendingRegistration`: The Task document has been generated but its registration has not yet been verified.
+- `ReadyForAssignment`: PM has verified registration, but formal assignment has not yet been issued.
+- `NotStarted`: Formal assignment has been issued, but execution has not begun.
+
+PM is responsible for confirming registration before formally assigning a Task.
+
+PM must not authorize Task execution before registration and formal assignment have been confirmed.
+
+PM must evaluate status changes based on the relevant events and evidence.
+
+The Runtime owns and validates actual workflow and Task state transitions.
+
+PM must not manually bypass protected Runtime transitions.
 
 ## 8. User Approval and Escalation
 
