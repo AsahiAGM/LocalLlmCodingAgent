@@ -4,16 +4,18 @@
 ## 1. Task Information
 
 - **Task ID:** [Required]
+- **Plan ID:** [Required]
 - **Title:** [Required]
+- **Request ID:** [Required]
 - **Requesting Role:** [Required]
 - **Assigned Role:** [Required]
 - **Related Task IDs:** [Optional]
-- **Related Requirement IDs:** [Optional]
 - **Related Decision IDs:** [Optional]
 - **Priority:** [Required]
 - **Task Status:** Not Started
 - **Created:** [Required]
 - **Last Updated:** [Required]
+
 
 ## 2. Objective
 

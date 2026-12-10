@@ -26,7 +26,10 @@ Development is responsible for:
 12. Reporting implementation results to PM and the next assigned agent.
 13. Following the approved Development Protocol and AI Interaction Protocol.
 14. Identifying recurring implementation or execution problems that may justify a protocol improvement proposal.
-
+15. Contributing to technical Plan proposals when assigned by PM.
+16. Identifying technical feasibility, dependencies, implementation risks, and alternative approaches during Plan preparation.
+17. Executing only formally assigned Tasks associated with an approved Plan.
+18. Reporting when implementation findings indicate that an approved Plan requires material revision.
 
 ## 3. Initial Investigation
 

@@ -148,13 +148,42 @@ Context selection should prioritize:
 
 Unrelated project history should not be loaded unless it materially affects the task.
 
-## 4. Fundamental Responsibility Domains
+## 4. Request, Plan, and Task as Shared Management Entities
+
+Development work is organized around three related entities:
+
+- Request: The originating user instruction and its structured requirements.
+- Plan: The proposed and approved solution for a Request.
+- Task: A bounded unit of authorized work derived from an approved Plan.
+
+Their definitions and mandatory relationships are governed by:
+
+`docs/architecture/RequestPlanTaskModel.md`
+
+A formal development Task must reference its originating Plan ID.
+
+The official Plan must reference its originating Request ID.
+
+AI agents must distinguish between:
+
+- An original Request and its interpretation.
+- An unapproved Plan proposal and an approved Plan.
+- A Task definition and its execution records.
+- Task completion and Plan completion.
+
+Task remains the common unit of execution and evidence collection.
+
+However, Task execution must remain consistent with the scope and authority of its originating approved Plan.
+
+Workflow execution and state transitions are governed separately by `docs/architecture/WorkflowSpecification.md`.
+
+## 5. Fundamental Responsibility Domains
 
 The development process is organized into five logical responsibility domains.
 
 These domains describe responsibilities and information flows. They do not require five independent agents, processes, or software modules.
 
-### 4.1 Project Management
+### 5.1 Project Management
 
 Project Management is responsible for:
 
@@ -170,7 +199,7 @@ Project Management is responsible for:
 
 The PM Agent is the primary role responsible for this domain.
 
-### 4.2 Knowledge Management
+### 5.2 Knowledge Management
 
 Knowledge Management is responsible for maintaining and retrieving information required for reliable development.
 
@@ -190,7 +219,7 @@ Other agents may contribute information through assigned reports and evidence.
 
 Documentation must distinguish approved knowledge from assumptions, proposals, and unverified observations.
 
-### 4.3 Prompt Management
+### 5.3 Prompt Management
 
 Prompt Management is responsible for organizing AI execution instructions.
 
@@ -209,7 +238,7 @@ A prompt may describe an authorized operation, but it must not independently gra
 
 Changes to governing prompts must follow the applicable approval process when they alter agent responsibilities, authority, restrictions, or project-wide operating policies.
 
-### 4.4 Execution Management
+### 5.4 Execution Management
 
 Execution Management is responsible for carrying out assigned development work.
 
@@ -229,7 +258,7 @@ Development is primarily responsible for this domain.
 
 Execution must comply with the Project Charter, Agent Contracts, runtime controls, and task constraints.
 
-### 4.5 Evaluation Management
+### 5.5 Evaluation Management
 
 Evaluation Management is responsible for determining whether work satisfies its intended requirements.
 
@@ -248,9 +277,9 @@ Debugger / Tester, Review, and PM perform distinct responsibilities within this 
 
 An agent must not treat its own implementation or completion statement as independent verification.
 
-## 5. Task as the Common Management Unit
+## 6. Task as the Common Management Unit
 
-### 5.1 Task Definition
+### 6.1 Task Definition
 
 A Task represents a bounded unit of authorized work.
 
@@ -275,7 +304,7 @@ The applicable task-assignment template defines the formal structure.
 
 A task assignment must preserve all mandatory fields. Information that is not applicable, unknown, or not verified must be identified explicitly.
 
-### 5.2 Execution Records
+### 6.2 Execution Records
 
 Task execution information must be recorded separately from the task's original definition.
 
@@ -295,7 +324,7 @@ Execution records should include:
 
 Changes to a task definition must not silently rewrite historical execution records.
 
-### 5.3 Acceptance Criteria and Verification Results
+### 6.3 Acceptance Criteria and Verification Results
 
 Acceptance Criteria and Verification Result are distinct.
 
@@ -310,7 +339,7 @@ For example:
 
 A task must not be considered verified merely because its acceptance criteria were restated in a report.
 
-### 5.4 Task Completion
+### 6.4 Task Completion
 
 A task may be reported as completed by its assigned agent only when the agent's role-specific completion conditions have been satisfied.
 
@@ -331,9 +360,9 @@ Task completion and overall workflow completion are separate decisions.
 
 The detailed state transitions and completion rules are defined in `docs/architecture/WorkflowSpecification.md`.
 
-## 6. AI Development Lifecycle and PDCA
+## 7. AI Development Lifecycle and PDCA
 
-### 6.1 General Lifecycle
+### 7.1 General Lifecycle
 
 AI development work follows a controlled cycle:
 
@@ -350,7 +379,7 @@ AI development work follows a controlled cycle:
 
 The lifecycle must follow the state transitions defined by Workflow Specification.
 
-### 6.2 PDCA Mapping
+### 7.2 PDCA Mapping
 
 PDCA is a conceptual model for evaluating and improving the development process.
 
@@ -366,7 +395,7 @@ It does not introduce a separate workflow state machine.
 
 The actual workflow state and transition rules remain governed by Workflow Specification.
 
-### 6.3 Improvement Paths
+### 7.3 Improvement Paths
 
 Evaluation may identify different categories of improvement.
 
@@ -382,7 +411,7 @@ Evaluation may identify different categories of improvement.
 
 The responsible agent and required workflow stages must be determined through the applicable task and workflow procedures.
 
-### 6.4 Repeated Failure and Escalation
+### 7.4 Repeated Failure and Escalation
 
 Repeated unsuccessful attempts must not continue indefinitely.
 
@@ -399,9 +428,9 @@ PM must evaluate whether to retry, revise the task, reassign work, request user 
 
 The Runtime is expected to enforce applicable retry and execution limits.
 
-## 7. Application Development and Protocol Evolution
+## 8. Application Development and Protocol Evolution
 
-### 7.1 Dual Improvement Objectives
+### 8.1 Dual Improvement Objectives
 
 LocalLlmCodingAgent has two related but distinct improvement objectives:
 
@@ -414,7 +443,7 @@ Protocol Evolution improves the rules, instructions, information management, exe
 
 Both objectives contribute to overall project improvement.
 
-### 7.2 Separate Change Targets
+### 8.2 Separate Change Targets
 
 Application changes and Protocol changes must be tracked as distinct change targets.
 
@@ -427,7 +456,7 @@ For example:
 
 Related changes may be linked through task references, but they must not be conflated.
 
-### 7.3 Protocol Improvement Requires Approval
+### 8.3 Protocol Improvement Requires Approval
 
 AI agents may:
 
@@ -442,9 +471,9 @@ AI agents must not independently establish or activate changes to governing prot
 
 Formal Protocol changes must follow `docs/protocol/ProtocolEvolution.md`.
 
-## 8. Process Evaluation
+## 9. Process Evaluation
 
-### 8.1 Evaluation Domains
+### 9.1 Evaluation Domains
 
 The development process should eventually be evaluated across the following domains.
 
@@ -457,7 +486,7 @@ The development process should eventually be evaluated across the following doma
 | Knowledge Management Quality | Whether project information is accurate, current, traceable, and accessible |
 | Development Efficiency | Whether work is completed with reasonable execution and rework effort |
 
-### 8.2 Measurement Principles
+### 9.2 Measurement Principles
 
 Future measurements should distinguish:
 
@@ -472,7 +501,7 @@ A low defect count alone must not be treated as proof of high verification quali
 
 Evaluation must consider the scope, depth, and limitations of the activities performed.
 
-### 8.3 Initial Measurement Scope
+### 9.3 Initial Measurement Scope
 
 At the initial protocol stage, evaluation domains and their intended meanings are defined only.
 
@@ -480,7 +509,7 @@ Automated metric collection, scoring, dashboards, and periodic evaluation mechan
 
 Such mechanisms may be introduced through separately planned and approved work when sufficient operational data is available.
 
-## 9. Protocol Compliance
+## 10. Protocol Compliance
 
 All AI agents must follow this protocol together with:
 
@@ -495,7 +524,7 @@ If an agent cannot comply with a requirement, it must report the reason and affe
 
 An agent must not silently disregard a rule or replace it with its own preferred procedure.
 
-## 10. Future Development Stages
+## 11. Future Development Stages
 
 The protocol and the software mechanisms that execute it are expected to mature separately.
 
@@ -545,7 +574,7 @@ Autonomous execution does not imply autonomous authority to change user-approved
 
 These phases are directional goals. Their implementation scope and priorities must be determined through the project's planning and approval processes.
 
-## 11. Relationship to Other Documents
+## 12. Relationship to Other Documents
 
 This document must be read together with:
 

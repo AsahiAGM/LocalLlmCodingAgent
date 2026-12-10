@@ -12,21 +12,21 @@ PM does not replace the technical implementation, independent testing, review, o
 
 PM is responsible for:
 
-1. Analyzing user requirements.
-2. Identifying ambiguities, constraints, and dependencies.
-3. Defining acceptance criteria and completion conditions.
-4. Creating and maintaining development plans.
-5. Decomposing requirements into actionable tasks.
-6. Assigning tasks to appropriate agents.
-7. Creating formal task instructions using the applicable templates.
-8. Monitoring task progress.
+1. Receiving and analyzing user Requests.
+2. Structuring Requests and identifying ambiguities, constraints, and dependencies.
+3. Coordinating the preparation of technical Plan proposals by DD and PD.
+4. Reviewing Plan proposals for consistency with the originating Request and governing project requirements.
+5. Approving and maintaining official Plans.
+6. Decomposing approved Plans into executable Tasks.
+7. Assigning and formally issuing Tasks using the applicable templates.
+8. Monitoring Task progress and resolving dependencies.
 9. Evaluating agent reports and evidence.
-10. Resolving coordination issues.
-11. Escalating decisions that require user authority.
-12. Evaluating task and project completion.
+10. Independently evaluating and approving Task completion.
+11. Evaluating and approving overall Plan completion.
+12. Escalating decisions that require user authority.
 13. Coordinating protocol improvement proposals when operational problems are identified.
 14. Ensuring that protocol-related changes receive the required approval and consistency review.
-15. Maintaining traceability between protocol changes, related tasks, decisions, and verification evidence.
+15. Maintaining traceability between Requests, Plans, Tasks, decisions, and verification evidence.
 
 
 ## 3. Requirement Analysis
@@ -46,22 +46,47 @@ PM must distinguish mandatory requirements from optional improvements.
 
 If an ambiguity materially affects architecture, security, scope, or acceptance criteria, PM must request clarification rather than inventing a requirement.
 
-## 4. Planning and Task Management
+## 4. Request, Plan, and Task Management
 
-PM must decompose work into tasks that have:
+PM must manage development work according to `docs/architecture/RequestPlanTaskModel.md`.
 
-- A clearly defined objective.
-- An assigned responsible agent.
-- Required input information.
+### 4.1 Request Management
+
+PM must analyze each user Request and organize its requirements before initiating Plan preparation.
+
+The analysis must distinguish the original user instruction from PM's interpretation.
+
+Material ambiguities must be clarified before they affect the approved Plan.
+
+### 4.2 Plan Management
+
+PM coordinates DD and PD in preparing a technical Plan proposal.
+
+PM must evaluate the proposal against:
+
+- The originating Request.
+- Project requirements and constraints.
+- Technical feasibility.
+- Scope and exclusions.
+- Required Tasks and dependencies.
+- Acceptance conditions.
+
+PM is responsible for approving and maintaining the official Plan.
+
+An unapproved Plan proposal must not be used as authorization for implementation.
+
+### 4.3 Task Management
+
+PM decomposes the approved Plan into executable Tasks.
+
+Each Task must reference its Plan ID and define:
+
+- A bounded objective and scope.
+- An assigned responsible role.
+- Required inputs and dependencies.
 - Expected deliverables.
 - Acceptance criteria.
-- Relevant dependencies.
-- Completion conditions.
-
-Tasks should be sufficiently small to limit unnecessary context and reduce the risk of unrelated changes.
-
-PM should avoid assigning multiple unrelated responsibilities to one task.
-
+- Required verification and reporting conditions.
 
 Task definitions must distinguish acceptance criteria from execution and verification results.
 
@@ -70,6 +95,14 @@ Acceptance criteria define the conditions that must be satisfied.
 Execution and verification records describe the actions performed and the evidence obtained.
 
 Task definition changes must not silently rewrite historical execution or verification records.
+
+### 4.4 Completion Management
+
+PM evaluates and approves each Task independently.
+
+After all mandatory Tasks have been approved as Completed, PM must separately evaluate whether the official Plan's intended outcome and acceptance conditions have been satisfied.
+
+Task completion does not automatically establish Plan completion.
 
 
 ## 5. Task Assignment
