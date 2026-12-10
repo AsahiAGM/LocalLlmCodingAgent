@@ -117,62 +117,141 @@ The workflow states and transition rules defined in this document remain authori
 
 Protocol changes must follow `docs/protocol/ProtocolEvolution.md` and must not silently modify the workflow state machine.
 
+### 2.7 Manual and Automated Workflow Execution
+
+The workflow must support both manual and automated execution.
+
+During the initial implementation, certain operations may require user intervention because the Runtime does not yet provide the necessary tools or permissions.
+
+Examples include:
+
+- Saving generated documents to the local project.
+- Confirming document registration.
+- Initiating or relaying formal task assignments.
+
+These operations are temporary execution arrangements and must not be treated as permanent workflow responsibilities of the user.
+
+As Runtime capabilities are extended, the workflow should automate these operations where permitted.
+
+Automation must preserve the same approval requirements, authorization boundaries, evidence requirements, and state transition conditions as manual execution.
+
+The logical workflow must remain independent of whether an operation is performed by the user, an agent, or the Runtime.
+
+The Runtime must not interpret the availability of an automation capability as permission to bypass an approval or authorization requirement.
 
 ## 3. Workflow Structure
 
-The standard development lifecycle is:
+The standard development lifecycle is based on the Request, Plan, and Task model defined in:
+
+`docs/architecture/RequestPlanTaskModel.md`
+
+Each workflow processes one Request and its associated official Plan.
+
+The standard lifecycle is:
 
 ```text
-User Requirement
+User Request
       |
       v
-Requirement Analysis
+Request Analysis
       |
       v
-Planning and Task Decomposition
+Plan Preparation
       |
       v
-Documentation Preparation
+Plan Proposal
       |
       v
-Implementation
+PM Review and Approval
       |
       v
-Independent Verification
-      |
-      +---- Defects Found
-      |          |
-      |          v
-      |      Development Correction
-      |          |
-      |          +---- Re-verification
+Task Generation
       |
       v
-Independent Review
-      |
-      +---- Findings Require Correction
-      |          |
-      |          v
-      |      Responsible Agent
-      |          |
-      |          +---- Re-verification / Re-review
+Task Registration
       |
       v
-Documentation Synchronization
+Task Assignment
       |
       v
-Completion Evaluation
+Sequential Task Execution
       |
-      +---- More Tasks Remain
-      |          |
-      |          v
-      |      Next Task
+      +---- Implementation
+      |
+      +---- Independent Verification
+      |
+      +---- Independent Review
+      |
+      +---- Documentation Synchronization
+      |
+      +---- Task Completion Approval
+      |
+      +---- Next Task
       |
       v
-Project Completion
+Plan Completion Evaluation
+      |
+      v
+PM Plan Completion Approval
+      |
+      v
+Workflow Completed
 ```
 
-The workflow may include additional investigation, clarification, or approval stages when required.
+### 3.1 Request and Plan Relationship
+
+A workflow begins when a user Request is accepted.
+
+PM analyzes the Request and initiates Plan preparation.
+
+DD and PD collaborate with PM to prepare one Plan proposal for the Request.
+
+The Plan must be reviewed and approved before Tasks are formally generated and issued.
+
+The workflow must not authorize implementation based on an unapproved Plan.
+3.2 Plan Document Collaboration
+PM and DD/PD must use a single shared Plan document for exchanging planning instructions, proposals, review findings, and revisions.
+
+The same document must be updated sequentially throughout the planning process.
+
+Separate documents must not be created merely to represent individual exchanges between PM and DD/PD.
+
+The Plan document must preserve sufficient revision history to identify:
+- The author of each revision.
+- The changes made.
+- The reason for the changes.
+- Relevant review findings or responses.
+- The final approved version.
+Concurrent editing is not required by the initial workflow model.
+
+Once approved, the Plan becomes the official basis for Task generation and execution.
+
+Any material change to an approved Plan must follow the applicable change-management and approval process.
+3.3 Task Generation and Registration
+After Plan approval, PM generates the Tasks necessary to execute the Plan.
+
+Each Task must be represented by a formal Task document.
+
+During the initial manual operation:
+1. PM generates the required Task documents.
+2. The user saves the documents to the local project.
+3. PM verifies that the generated Task documents have been registered and are available as authoritative project records.
+4. PM formally assigns the registered Tasks to DD/PD.
+Task generation alone does not authorize execution.
+
+A Task must not enter active execution before registration and formal assignment have been confirmed.
+
+As Runtime capabilities are extended, document saving, registration, and assignment preparation should be automated where permitted.
+3.4 Task Execution and Plan Completion
+Tasks are executed sequentially according to the approved Plan and their dependencies.
+
+Each Task must undergo the applicable verification, review, documentation, and completion approval procedures.
+
+After all mandatory Tasks have been approved as Completed, PM evaluates the Plan-level acceptance conditions.
+
+The workflow may enter Completed only after PM has approved Plan completion.
+
+Task completion and Plan completion are separate decisions.
 
 ## 4. Workflow States
 
@@ -183,20 +262,20 @@ The Agent Runtime should support the following conceptual workflow states.
 | State | Description |
 |---|---|
 | `Idle` | No active development workflow |
-| `Analyzing` | PM is analyzing the user requirement |
-| `Planning` | PM is preparing the development plan and tasks |
-| `Preparing` | Required specifications and documentation are being prepared |
-| `Ready` | Required prerequisites are satisfied and work can begin |
+| `Analyzing` | PM is analyzing and structuring the user Request |
+| `Planning` | DD/PD are preparing the Plan proposal and PM is reviewing, coordinating revisions, and approving the Plan |
+| `Preparing` | PM is generating Tasks and the Runtime is handling Task registration and assignment prerequisites |
+| `Ready` | At least one registered and formally assigned Task is ready for execution |
 | `Implementing` | Development is performing implementation work |
 | `Verifying` | Debugger / Tester is independently verifying the implementation |
 | `Reviewing` | Review is evaluating the assigned deliverables |
 | `SynchronizingDocumentation` | Documentation is being synchronized with approved decisions and verified implementation |
-| `EvaluatingCompletion` | PM is evaluating acceptance criteria and completion evidence |
-| `WaitingForUser` | Workflow is paused pending user input or approval |
+| `EvaluatingCompletion` | PM is evaluating Task completion or overall Plan completion |
+| `WaitingForUser` | Workflow is paused pending user input, approval, or a required manual operation |
 | `Blocked` | Progress cannot continue because of an unresolved dependency or condition |
 | `Failed` | The workflow cannot continue due to an unrecoverable execution or process failure |
 | `Cancelled` | The user or an authorized runtime operation has cancelled the workflow |
-| `Completed` | All required workflow completion conditions have been satisfied |
+| `Completed` | Plan completion has been approved and all required workflow completion conditions have been satisfied |
 
 These states describe the workflow as a whole.
 
@@ -277,14 +356,14 @@ Only transitions listed in this section are permitted.
 
 | Current State | Next State | Conditions |
 |---|---|---|
-| `Idle` | `Analyzing` | A new user requirement is accepted |
-| `Analyzing` | `Planning` | Requirement analysis is sufficiently complete |
+| `Idle` | `Analyzing` | A new user Request is accepted |
+| `Analyzing` | `Planning` | Request analysis is sufficiently complete |
 | `Analyzing` | `WaitingForUser` | Material clarification is required |
-| `Planning` | `Preparing` | The development plan and task assignments are prepared |
-| `Planning` | `WaitingForUser` | User decision or approval is required |
-| `Preparing` | `Ready` | Required documentation, dependencies, approvals, and execution prerequisites are satisfied |
-| `Preparing` | `WaitingForUser` | Required user approval or clarification is pending |
-| `Ready` | `Implementing` | The Runtime authorizes execution of the selected task |
+| `Planning` | `Preparing` | The official Plan has been approved |
+| `Planning` | `WaitingForUser` | User clarification or approval is required |
+| `Preparing` | `Ready` | Required Tasks have been generated, registered, formally assigned, and all execution prerequisites are satisfied |
+| `Preparing` | `WaitingForUser` | A required manual operation, user decision, or approval is pending |
+| `Ready` | `Implementing` | The Runtime authorizes execution of the selected Task |
 | `Implementing` | `Verifying` | Implementation deliverables and required initial test evidence are available |
 | `Verifying` | `Implementing` | A defect requires Development correction |
 | `Verifying` | `Reviewing` | Mandatory verification conditions are satisfied |
@@ -292,9 +371,9 @@ Only transitions listed in this section are permitted.
 | `Reviewing` | `Verifying` | Review findings require additional independent verification without further implementation |
 | `Reviewing` | `SynchronizingDocumentation` | Required review conditions are satisfied |
 | `SynchronizingDocumentation` | `EvaluatingCompletion` | Required documentation updates are completed |
-| `EvaluatingCompletion` | `Ready` | Another task is ready for execution |
-| `EvaluatingCompletion` | `Planning` | Additional planning or task decomposition is required |
-| `EvaluatingCompletion` | `Completed` | All workflow completion conditions are satisfied |
+| `EvaluatingCompletion` | `Ready` | Another registered and assigned Task is ready for execution |
+| `EvaluatingCompletion` | `Planning` | An approved Plan requires material revision through the applicable change-management process |
+| `EvaluatingCompletion` | `Completed` | All mandatory Tasks are approved as Completed and PM has approved Plan completion |
 
 #### 4.6.2 Interruption Transitions
 
@@ -346,19 +425,51 @@ The following conceptual task statuses should be supported:
 
 | Status | Description |
 |---|---|
-| `NotStarted` | Task has not begun |
-| `InProgress` | Task is being executed |
+| `PendingRegistration` | The Task document has been generated but has not yet been registered as an authoritative project record |
+| `ReadyForAssignment` | The Task document has been registered and verified, but formal assignment has not yet been issued |
+| `NotStarted` | The Task has been formally assigned but execution has not begun |
+| `InProgress` | Task execution is in progress |
 | `Blocked` | Task cannot proceed |
 | `AwaitingVerification` | Implementation has been handed off for independent verification |
-| `AwaitingReview` | Required verification has been completed and the task awaits review |
+| `AwaitingReview` | Required verification has been completed and the Task awaits review |
 | `AwaitingUserApproval` | User approval is required |
-| `Completed` | Task acceptance conditions have been satisfied |
+| `Completed` | Task completion has been approved by PM |
 | `Failed` | Task cannot be completed under the current conditions |
 | `Cancelled` | Task has been cancelled |
 
 Task statuses must not be changed solely by an agent's assertion.
 
 The Runtime must validate the corresponding task events and required evidence.
+
+Task registration and formal assignment are separate operations.
+
+A Task must not enter `NotStarted` until its registration has been verified and formal assignment has been issued.
+
+### 5.1 Task Dependencies
+
+A Task may depend on one or more preceding Tasks.
+
+A Task must not start until all mandatory dependencies have been satisfied.
+
+PM is responsible for defining Task dependencies in the approved Plan and formal Task assignments.
+
+The Runtime must validate them before Task execution.
+
+### 5.2 Task Completion
+
+A Task may be marked `Completed` only when:
+
+- Its acceptance criteria have been evaluated.
+- Required implementation or other deliverables exist.
+- Required verification has been completed.
+- Required review has been completed.
+- Required documentation work has been addressed.
+- Outstanding limitations are disclosed.
+- PM has accepted the available evidence.
+
+Not every Task requires every verification stage. The Task assignment must explicitly define applicable requirements and justified exceptions.
+
+### 5.3 Task Failure and Recovery
 
 ### 5.1 Task Dependencies
 
@@ -419,81 +530,123 @@ A workflow must not enter `Completed` while any mandatory task remains failed or
 
 ## 6. Standard Workflow Transitions
 
-### 6.1 Requirement Analysis
+### 6.1 Request Analysis
 
 **Initial state:** `Idle`  
 **Next state:** `Analyzing`
 
-PM receives the user's requirement and identifies:
+PM receives the user's Request and identifies:
 
 - Intended outcome.
 - Functional requirements.
 - Non-functional requirements.
 - Constraints.
 - Dependencies.
-- Acceptance criteria.
+- Acceptance expectations.
 - Known risks.
 - Unresolved questions.
+
+PM must preserve the original user instruction and distinguish it from PM's interpretation and analysis.
 
 If a material ambiguity exists, PM must request clarification.
 
 The workflow enters `WaitingForUser` when the user must provide additional information.
 
-### 6.2 Planning
+After Request analysis is sufficiently complete, the workflow proceeds to `Planning`.
+
+### 6.2 Plan Preparation and Collaboration
 
 **Previous state:** `Analyzing`  
-**Next state:** `Planning`
+**Current state:** `Planning`
 
-PM decomposes the requirement into actionable tasks.
+PM initiates Plan preparation based on the analyzed Request.
 
-Each task must define:
+DD and PD prepare the technical solution proposal within their respective responsibilities.
 
-- Task ID.
+PM and DD/PD must use one shared Plan document for all planning-related instructions, proposals, review findings, and revisions.
+
+The Plan document must contain sufficient information to evaluate:
+
 - Objective.
-- Assigned agent.
-- Scope.
-- Required inputs.
-- Dependencies.
+- Proposed solution.
+- Scope and exclusions.
+- Technical approach.
+- Required Tasks.
+- Task dependencies.
+- Risks and constraints.
+- Acceptance conditions.
 - Expected deliverables.
-- Acceptance criteria.
-- Completion conditions.
+- Unresolved issues.
 
-PM must identify the required workflow stages for each task.
+PM may request revisions when the proposal is incomplete, infeasible, inconsistent with the Request, or incompatible with governing project requirements.
 
-### 6.3 Documentation Preparation
+DD/PD must update the same Plan document in response.
+
+The document must preserve revision history and distinguish proposed content from approved content.
+
+Separate exchange documents must not be created merely to communicate planning instructions or responses.
+
+### 6.3 Plan Review and Approval
 
 **Previous state:** `Planning`  
 **Next state:** `Preparing`
 
-Documentation is prepared or updated as required.
+PM evaluates the Plan proposal against:
 
-This may include:
+- The originating Request.
+- Project requirements and constraints.
+- Technical feasibility.
+- Task decomposition feasibility.
+- Dependencies and risks.
+- Acceptance conditions.
+- Required approvals.
 
-- Requirements.
-- Approved specifications.
-- Architecture documentation.
-- Development plans.
-- Task assignments.
+The Plan must not be treated as an execution authority before approval.
 
-Proposed decisions must be distinguishable from approved decisions.
+If the Plan requires user approval under the Project Charter or applicable policies, the workflow must enter `WaitingForUser`.
 
-Implementation must not begin when required approvals or mandatory specifications remain unresolved.
+After all required approvals have been obtained, PM formally approves the Plan.
 
-### 6.4 Ready for Execution
+The approved Plan becomes the authoritative basis for Task generation.
 
-**Previous state:** `Preparing`  
-**Next state:** `Ready`
+The workflow must not proceed to Task generation before Plan approval.
 
-The Runtime validates:
+### 6.4 Task Generation, Registration, and Assignment
 
-- Required task assignments exist.
-- Dependencies are satisfied.
-- Required approvals are recorded.
-- Required documentation is available.
-- Assigned agent permissions are valid.
-- Execution prerequisites are satisfied.
+**Previous state:** `Planning`  
+**Current state:** `Preparing`
 
-The workflow may proceed to `Implementing` when these conditions are met.
+After Plan approval, PM generates the necessary Tasks based on the approved Plan.
+
+Each Task must:
+
+- Reference its originating Plan ID.
+- Define a bounded objective and scope.
+- Identify its assigned role.
+- Define required inputs and constraints.
+- Identify dependencies.
+- Define acceptance criteria.
+- Define expected deliverables.
+- Specify required verification and reporting conditions.
+
+Each Task must be represented by a formal Task document.
+
+During the initial manual operation:
+
+1. PM generates the required Task documents.
+2. The user saves the documents to the local project.
+3. PM verifies that the Task documents have been registered and are available as authoritative project records.
+4. PM formally assigns the registered Tasks to DD/PD.
+
+The Runtime must preserve the distinction between Task generation, registration, and assignment.
+
+Task generation does not authorize execution.
+
+A Task must not be executed before registration has been verified and formal assignment has been issued.
+
+When document operations are automated, the Runtime may perform registration and assignment preparation directly, subject to the same authorization and evidence requirements.
+
+The workflow may proceed to `Ready` only when the required Task registration, assignment, dependency, approval, and execution prerequisites are satisfied.
 
 ### 6.5 Implementation
 
@@ -587,31 +740,53 @@ Documentation must preserve the distinction between intended behavior and actual
 
 Unresolved discrepancies must be reported to PM.
 
-### 6.9 Completion Evaluation
+### 6.9 Task Completion Evaluation
 
 **Previous state:** `SynchronizingDocumentation`  
 **Next state:** `EvaluatingCompletion`
 
-PM evaluates the task and project against predefined acceptance criteria.
+PM evaluates the active Task against its assigned acceptance criteria.
 
 The evaluation must consider:
 
-- Requirement satisfaction.
+- Required deliverables.
 - Implementation evidence.
-- Build results.
-- Required test results.
-- Independent verification.
-- Review results.
-- Documentation consistency.
-- Outstanding issues.
-- Known limitations.
-- Required user approvals.
+- Build and test results where applicable.
+- Independent verification results.
+- Review results where applicable.
+- Documentation updates.
+- Outstanding issues and limitations.
+- Required approvals.
 
-If a task remains incomplete, PM must determine the next valid action.
+PM must independently evaluate the submitted evidence.
 
-If additional tasks remain, the workflow returns to the appropriate planning or execution stage.
+An agent's completion report alone does not establish Task completion.
 
-If all required conditions are satisfied, the workflow may enter `Completed`.
+When PM accepts the evidence, the Task may be marked `Completed`.
+
+If the Task remains incomplete, PM must determine the next valid action.
+
+### 6.10 Plan Completion Evaluation
+
+After all mandatory Tasks have been approved as `Completed`, PM evaluates the Plan as a whole.
+
+The evaluation must consider:
+
+- Completion of all mandatory Tasks.
+- Satisfaction of mandatory dependencies.
+- Achievement of the Plan objective.
+- Satisfaction of Plan-level acceptance conditions.
+- Resolution or disclosure of outstanding issues.
+- Known limitations and deviations.
+- Evidence that the originating Request has been addressed.
+
+The absence of pending Tasks does not establish Plan completion.
+
+PM must explicitly approve Plan completion after evaluating the overall outcome.
+
+Only after Plan Completion Approval may the workflow transition to `Completed`.
+
+If the Plan objective has not been achieved, PM must determine whether additional work, Plan revision, or user approval is required.
 
 ## 7. Defect and Correction Loops
 
@@ -686,7 +861,8 @@ Examples include:
 An approval request must identify:
 
 - Request ID.
-- Related Task ID.
+- Related Plan ID, when applicable.
+- Related Task ID, when applicable.
 - Requesting agent.
 - Reason for approval.
 - Proposed action.
@@ -695,6 +871,14 @@ An approval request must identify:
 - Risks.
 - Alternatives where applicable.
 - Consequences of rejection.
+
+Request ID is required for approval requests associated with a development workflow.
+
+Plan ID and Task ID must be included when applicable.
+
+An approval request may exist before a Task has been generated.
+
+The absence of a Task ID must not prevent approval of a Request-level or Plan-level decision.
 
 ### 8.3 Approval Outcomes
 
@@ -821,19 +1005,27 @@ The persisted workflow record should include:
 
 | Category | Information |
 |---|---|
-| Workflow identity | Workflow ID, initial request, creation time |
+| Workflow identity | Workflow ID, creation time, current Request ID |
+| Request | Original user instruction, structured analysis, Request status |
+| Plan | Plan ID, Plan document reference, approval status, approved revision, revision history |
+| Task registration | Generated Task document references, registration status, registration evidence |
+| Task assignment | Task IDs, Plan ID, assigned roles, assignment records |
 | Workflow status | Current state, previous state, transition history |
-| Planning | Approved plan, task list, dependencies |
-| Task state | Task IDs, statuses, assignments, acceptance criteria |
+| Task state | Task IDs, statuses, dependencies, acceptance criteria |
 | Agent activity | Agent role, execution start/end, reports |
-| Approvals | Request ID, decision, scope, evidence |
+| Approvals | Request ID, related Plan ID and Task ID when applicable, decision, scope, evidence |
 | Execution | Commands, results, exit codes, relevant logs |
 | Implementation | Changed files, commit identifiers |
 | Verification | Test results, defects, review findings |
 | Documentation | Updated documents and references |
+| Plan completion | Plan-level acceptance evaluation, completion evidence, PM approval |
 | Recovery | Checkpoint, interruption reason, resume conditions |
 
+The Runtime must preserve the relationship between the Request, its official Plan, and all associated Tasks.
+
 The Runtime must not depend on in-memory LLM context as the sole source of workflow state.
+
+Manual and automated document operations must produce equivalent persistent records sufficient for recovery and auditability.
 
 ## 11. Transition Validation
 
@@ -856,20 +1048,62 @@ Agents must not bypass transition validation by modifying persisted workflow dat
 
 A workflow may enter `Completed` only when:
 
-- The initial user requirement has been addressed.
-- Mandatory tasks have been completed.
-- Acceptance criteria have been evaluated.
+- The originating Request has been addressed.
+- An official Plan has been approved.
+- All mandatory Tasks have been approved as `Completed`.
+- All mandatory dependencies have been satisfied.
+- Plan-level acceptance conditions have been evaluated.
+- The intended outcome of the Plan has been achieved.
 - Required builds and tests have been executed.
 - Independent verification has been completed where required.
 - Required review has been completed.
 - Documentation has been synchronized.
 - Required user approvals have been recorded.
 - Outstanding issues and limitations have been disclosed.
-- PM has evaluated the completion evidence.
+- PM has approved Plan completion based on the available evidence.
+
+Task completion and Plan completion are separate approval decisions.
+
+A workflow must not enter `Completed` solely because all generated Tasks have reached a terminal state.
 
 If a requirement cannot be fulfilled, PM must report the reason and impact.
 
 A partial result must not be presented as complete.
+
+### 12.1 Mandatory and Optional Tasks
+
+The approved Plan must distinguish mandatory Tasks from optional Tasks.
+
+A workflow may enter `Completed` when:
+
+- All mandatory Tasks have been approved as `Completed`.
+- All mandatory dependencies have been satisfied.
+- All required acceptance criteria have been evaluated.
+- Any optional Tasks that were not executed are explicitly identified.
+- The omission of optional Tasks does not violate the originating Request or approved Plan completion conditions.
+- PM has accepted the completion evidence and approved Plan completion.
+
+An optional Task must not be silently omitted.
+
+If a Task originally classified as optional becomes necessary to satisfy a mandatory requirement, it must be reclassified through the applicable planning and approval process.
+
+A failed mandatory Task prevents workflow completion unless an authorized requirement or Plan change explicitly changes its mandatory status or removes the affected requirement.
+
+### 12.2 Workflow Failure and Partial Completion
+
+A workflow that cannot satisfy its mandatory completion conditions must not enter `Completed`.
+
+If execution must stop while some Tasks remain incomplete, PM must report:
+
+- Completed Tasks.
+- Failed Tasks.
+- Blocked Tasks.
+- Unexecuted Tasks.
+- Requirements that remain unsatisfied.
+- Known limitations.
+- The reason further progress is not possible.
+
+The workflow must distinguish successful completion from partial completion and unrecoverable failure.
 
 ### 12.1 Mandatory and Optional Tasks
 
