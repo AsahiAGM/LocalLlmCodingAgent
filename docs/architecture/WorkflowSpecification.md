@@ -209,7 +209,9 @@ DD and PD collaborate with PM to prepare one Plan proposal for the Request.
 The Plan must be reviewed and approved before Tasks are formally generated and issued.
 
 The workflow must not authorize implementation based on an unapproved Plan.
-3.2 Plan Document Collaboration
+
+### 3.2 Plan Document Collaboration
+
 PM and DD/PD must use a single shared Plan document for exchanging planning instructions, proposals, review findings, and revisions.
 
 The same document must be updated sequentially throughout the planning process.
@@ -227,7 +229,9 @@ Concurrent editing is not required by the initial workflow model.
 Once approved, the Plan becomes the official basis for Task generation and execution.
 
 Any material change to an approved Plan must follow the applicable change-management and approval process.
-3.3 Task Generation and Registration
+
+### 3.3 Task Generation and Registration
+
 After Plan approval, PM generates the Tasks necessary to execute the Plan.
 
 Each Task must be represented by a formal Task document.
@@ -242,7 +246,9 @@ Task generation alone does not authorize execution.
 A Task must not enter active execution before registration and formal assignment have been confirmed.
 
 As Runtime capabilities are extended, document saving, registration, and assignment preparation should be automated where permitted.
-3.4 Task Execution and Plan Completion
+
+### 3.4 Task Execution and Plan Completion
+
 Tasks are executed sequentially according to the approved Plan and their dependencies.
 
 Each Task must undergo the applicable verification, review, documentation, and completion approval procedures.
@@ -468,32 +474,6 @@ A Task may be marked `Completed` only when:
 - PM has accepted the available evidence.
 
 Not every Task requires every verification stage. The Task assignment must explicitly define applicable requirements and justified exceptions.
-
-### 5.3 Task Failure and Recovery
-
-### 5.1 Task Dependencies
-
-A task may depend on one or more preceding tasks.
-
-A task must not start until all mandatory dependencies have been satisfied.
-
-PM is responsible for defining task dependencies.
-
-The Runtime must validate them before task execution.
-
-### 5.2 Task Completion
-
-A task may be marked `Completed` only when:
-
-- Its acceptance criteria have been evaluated.
-- Required implementation or other deliverables exist.
-- Required verification has been completed.
-- Required review has been completed.
-- Required documentation work has been addressed.
-- Outstanding limitations are disclosed.
-- PM has accepted the available evidence.
-
-Not every task requires every verification stage. The task assignment must explicitly define applicable requirements and justified exceptions.
 
 ### 5.3 Task Failure and Recovery
 
@@ -1099,41 +1079,6 @@ If execution must stop while some Tasks remain incomplete, PM must report:
 - Failed Tasks.
 - Blocked Tasks.
 - Unexecuted Tasks.
-- Requirements that remain unsatisfied.
-- Known limitations.
-- The reason further progress is not possible.
-
-The workflow must distinguish successful completion from partial completion and unrecoverable failure.
-
-### 12.1 Mandatory and Optional Tasks
-
-The approved development plan must distinguish mandatory tasks from optional tasks.
-
-A workflow may enter `Completed` when:
-
-- All mandatory tasks have been completed.
-- All mandatory dependencies have been satisfied.
-- All required acceptance criteria have been evaluated.
-- Any optional tasks that were not executed are explicitly identified.
-- The omission of optional tasks does not violate the initial user requirement or approved completion conditions.
-- PM has accepted the completion evidence.
-
-An optional task must not be silently omitted.
-
-If a task originally classified as optional becomes necessary to satisfy a mandatory requirement, it must be reclassified through the applicable planning and approval process.
-
-A failed mandatory task prevents workflow completion unless an authorized requirement change explicitly changes its mandatory status or removes the affected requirement.
-
-### 12.2 Workflow Failure and Partial Completion
-
-A workflow that cannot satisfy its mandatory completion conditions must not enter `Completed`.
-
-If execution must stop while some tasks remain incomplete, PM must report:
-
-- Completed tasks.
-- Failed tasks.
-- Blocked tasks.
-- Unexecuted tasks.
 - Requirements that remain unsatisfied.
 - Known limitations.
 - The reason further progress is not possible.

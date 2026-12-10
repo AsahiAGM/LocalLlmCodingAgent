@@ -12,10 +12,23 @@
 - **Related Task IDs:** [Optional]
 - **Related Decision IDs:** [Optional]
 - **Priority:** [Required]
-- **Task Status:** Not Started
+- **Task Status:** PendingRegistration
 - **Created:** [Required]
 - **Last Updated:** [Required]
 
+### 1.1 Task Registration and Assignment Status
+
+A Task document may be created before it is formally registered and assigned.
+
+The following status progression applies:
+
+- `PendingRegistration`: The Task document has been generated but its registration has not yet been verified by PM.
+- `ReadyForAssignment`: PM has verified that the Task is registered and ready for formal assignment.
+- `NotStarted`: PM has formally assigned the Task to the responsible agent, and execution has not yet started.
+
+Creating or saving a Task document does not authorize execution.
+
+A Task must not enter `NotStarted` before formal assignment.
 
 ## 2. Objective
 

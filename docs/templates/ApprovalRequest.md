@@ -1,10 +1,13 @@
 
 # Approval Request
 
+
 ## 1. Request Information
 
+- **Approval Request ID:** [Required]
 - **Request ID:** [Required]
-- **Task ID:** [Required]
+- **Related Plan ID:** [Conditional]
+- **Related Task ID:** [Conditional]
 - **Requesting Role:** [Required]
 - **Decision Authority:** [Required]
 - **Related Task IDs:** [Optional]
@@ -12,6 +15,17 @@
 - **Request Status:** Pending
 - **Created:** [Required]
 - **Last Updated:** [Required]
+
+### 1.1 Reference Requirements
+
+- `Approval Request ID` uniquely identifies this approval request.
+- `Request ID` identifies the originating user Request.
+- `Related Plan ID` must be provided when the decision concerns a specific Plan.
+- `Related Task ID` must be provided when the decision concerns a specific Task.
+- `Related Plan ID` and `Related Task ID` are not required for decisions that occur before the corresponding entity is created.
+- When a decision concerns multiple Tasks, list them under `Related Task IDs`.
+- References must identify existing records. A reference to an entity that has not yet been created must not be fabricated.
+
 
 ## 2. Decision Required
 
@@ -36,6 +50,13 @@ Do not combine unrelated decisions into one request.
 Explain why the decision is necessary.
 
 Include the relevant task context and authoritative references.
+
+The approval request may concern a Request, a Plan, a Task, or a project-level matter associated with the originating Request.
+
+A Task ID must not be required when the decision is requested before Task generation.
+
+The background must identify the decision scope and explain which workflow activity depends on the decision.
+
 
 ## 4. Current Situation
 

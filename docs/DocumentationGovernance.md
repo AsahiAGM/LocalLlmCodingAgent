@@ -197,18 +197,31 @@ Location:
 
 `docs/planning/`
 
-Planning documents define development direction and task priorities.
+Planning documents describe project-wide development direction, priorities, and the overall development backlog.
 
 Potential documents include:
 
-- `Roadmap.md`: Long-term development phases and milestones.
-- `Plan.md`: Current development priorities and actionable tasks.
+- `Roadmap.md`: Long-term development phases, milestones, and intended direction.
+- `Plan.md`: Current project-wide development priorities and actionable work items.
 
-A roadmap describes intended direction. It does not authorize implementation by itself.
+These documents operate at the project level. They are not the Request-specific Plan entities defined by the Request-Plan-Task (RPT) model.
 
-An active plan must identify dependencies, task status, and relevant acceptance criteria where appropriate.
+The distinction is as follows:
 
-Task-level instructions belong in task assignment documents, not in the roadmap.
+| Concept | Purpose | Scope |
+|---|---|---|
+| Project-level planning documents | Define overall development direction, priorities, and backlog | Project-wide |
+| RPT Plan | Define the proposed solution and implementation strategy for a specific Request | Request-specific |
+
+An RPT Plan must be identifiable by its Plan ID and must reference its originating Request ID.
+
+An RPT Plan is managed through the workflow defined in `docs/architecture/WorkflowSpecification.md`. Its storage and lifecycle must follow that specification.
+
+A project-level planning document must not be treated as an RPT Plan, and its contents must not independently authorize Task generation or execution.
+
+A roadmap or project-level plan does not authorize implementation by itself.
+
+Task-level instructions belong in Task Assignment documents, not in project-level planning documents.
 
 ### 3.7 Decision Records
 
@@ -364,7 +377,9 @@ Project information has different authoritative sources depending on the questio
 | Documentation structure and management procedures | Documentation Governance |
 | Approved technical architecture | Architecture documents and approved decision records |
 | Approved expected behavior | Requirements documents and approved decisions |
-| Current development priorities | Active planning documents and approved task assignments |
+| Project-wide development priorities | Active project-level planning documents |
+| Request-specific solution and implementation strategy | Approved RPT Plan |
+| Authorized executable work | Approved Task Assignments |
 | Current implementation behavior | Source code, configuration, and runtime evidence |
 | Test and verification results | Executed test evidence and formal reports |
 | Historical development activity | Task reports, commits, and archived records |
@@ -603,6 +618,12 @@ Examples:
 - `Roadmap.md`
 - `Plan.md`
 - `ADR-001-ExecutionIsolation.md`
+
+The term `Plan` is used by the RPT model for a Request-specific solution and implementation strategy.
+
+Project-level planning documents must be distinguished by their documented purpose and scope. References to an RPT Plan should include its Plan ID whenever available.
+
+The filename `docs/planning/Plan.md` refers exclusively to project-wide development planning and must not be used as a substitute for an RPT Plan record.
 
 ### 7.2 Relative References
 
