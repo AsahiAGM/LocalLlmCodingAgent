@@ -220,11 +220,36 @@ No claim is made that the local Working Tree was unchanged.
 
 This limitation is disclosed and does not block this trial's Plan completion because of the user-approved TASK-04 AC-12 exception.
 
+### 8.6 TASK-05 Formal Assignment Authorization Record Discrepancy
+
+The repository copy of `docs/work/tasks/TASK-05_FormalAssignment.md` contains a stale authorization statement.
+
+Specifically:
+
+- Section 1.1 states that execution authorization has not yet been issued.
+- Section 13 states `Execution Authorization: Not Yet Issued`.
+- However, PM subsequently issued a separate explicit TASK-05 Execution Authorization in the conversation.
+- DD/PD began and completed TASK-05 execution under that authorization.
+- PM independently verified the resulting repository state and approved TASK-05 completion.
+
+The Formal Assignment document was not updated to reflect the subsequent execution authorization.
+
+**PM Assessment:**
+
+This is an administrative record inconsistency. It does not invalidate TASK-05 execution or its completion approval because the separate PM execution authorization was explicitly issued before execution.
+
+The conversation-based PM Execution Authorization is the evidence of authorization for this trial. The stale statements in the repository document must not be interpreted as evidence that execution was unauthorized.
+
+No retrospective modification of the historical Formal Assignment is required for this Plan.
+
+**Future Improvement:**
+
+Future workflow execution should ensure that formal assignment records and subsequent authorization-state changes are persistently synchronized, or that authorization events are maintained in a separate authoritative state record.
+
 ## 9. Git and Repository State
 
 - **Repository:** `AsahiAGM/LocalLlmCodingAgent`
 - **Branch:** `master`
-- **Final HEAD:** `bd483d48064edd18c9f3170443179d089d37fbbe`
 - **Final README Commit:** `bd483d48064edd18c9f3170443179d089d37fbbe`
 - **Base Commit for TASK-05:** `182dcd1fd0b15722810fed152153589a73e214c4`
 - **Final README Blob SHA:** `4b85e70f3fabecb980c82e303f5ba9c85e187482`
