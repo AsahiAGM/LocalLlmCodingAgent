@@ -256,11 +256,11 @@ Future workflow execution should ensure that formal assignment records and subse
 
 PM independently confirmed:
 
-- The final commit exists on GitHub.
-- The final commit is the current `master` HEAD.
-- The final commit changes only root `README.md`.
-- The final repository tree contains 35 tracked files.
+- The final README commit `bd483d48064edd18c9f3170443179d089d37fbbe` exists on GitHub.
+- That commit changes only root `README.md`.
 - All 19 relative links in the final README resolve to existing repository paths.
+- The Final Plan Record is registered in the `master` branch.
+- The current repository HEAD can be verified directly from GitHub. Its SHA is intentionally not embedded in this record because modifying the record would produce a new commit SHA.
 
 **Remote Operation Status:** Confirmed on GitHub.
 
