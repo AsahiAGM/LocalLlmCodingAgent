@@ -6,6 +6,8 @@ LocalLlmCodingAgent is described in the current [Project Charter](docs/ProjectCh
 
 The Charter describes a goal of supporting software-project analysis, development planning, implementation, testing, debugging, review, documentation, and development-progress management. These are stated project goals, not a claim that the corresponding application capabilities have already been implemented.
 
+The Charter also states an intention for users to independently control, maintain, and improve the system without depending on subscription-based AI coding services for the normal development workflow.
+
 ## 2. Core Principles
 
 The [Project Charter](docs/ProjectCharter.md) currently describes the following core principles:
@@ -30,7 +32,7 @@ The architecture and workflow documents currently available in the repository in
 
 ## 4. Repository Structure
 
-The following is the tracked repository structure at the README creation baseline:
+The following is the tracked repository structure at the inspected repository snapshot:
 
 ```text
 LocalLlmCodingAgent/
@@ -68,13 +70,16 @@ LocalLlmCodingAgent/
     └── work/
         ├── assignments/
         │   ├── TASK-01_Assignment.md
-        │   └── TASK-02_Assignment.md
+        │   ├── TASK-02_Assignment.md
+        │   └── TASK-03_Assignment.md
         └── tasks/
             ├── TASK-01_Assignment.md
             ├── TASK-02_Assignment.md
             ├── TASK-03_Assignment.md
             ├── TASK-04_Assignment.md
-            └── TASK-05_Assignment.md
+            ├── TASK-04_FormalAssignment.md
+            ├── TASK-05_Assignment.md
+            └── TASK-05_FormalAssignment.md
 ```
 
 This tree reflects the inspected repository snapshot, not the intended future directory structure.
@@ -98,7 +103,14 @@ DD/PD prepare a Plan proposal
 PM reviews and approves the Plan
     |
     v
-PM generates Tasks and verifies their registration
+PM generates Tasks
+    |
+    v
+User saves generated Task documents
+(initial manual operation)
+    |
+    v
+PM verifies Task registration
     |
     v
 PM formally assigns each registered Task
@@ -117,6 +129,8 @@ PM evaluates overall Plan completion
     v
 PM approves Plan completion
 ```
+
+During the initial manual operation, the user saves generated Task documents to the local project. PM then verifies that the documents are registered as authoritative project records before formally assigning the Tasks. These are temporary manual execution arrangements; document handling and registration may be automated as Runtime capabilities are extended, while preserving the same approval and authorization requirements.
 
 Plan approval alone does not authorize Task execution. A Task may begin only after its registration has been verified and formal assignment has been issued. Each Task has a separate PM completion evaluation and approval. After all mandatory Tasks have been approved as completed, PM separately evaluates the Plan's overall acceptance conditions and approves Plan completion.
 
@@ -168,7 +182,8 @@ The current Development Protocol content is not included in the Approved documen
 
 - [Initial Protocol Approval Record](docs/decisions/DEC-2026-12-09-001_Initial-Protocol-Approval.md) — records approval of the initial Protocol Suite.
 - [Template Index](docs/templates/README.md) — lists available document templates.
-- [Task Definitions](docs/work/tasks/) and [Formal Assignments](docs/work/assignments/) — task and assignment records.
+- [Task Definitions and Formal Assignments](docs/work/tasks/) — task definitions and formal assignment records.
+- [Earlier Assignment Records](docs/work/assignments/) — assignment records maintained in the separate assignments directory.
 
 ---
 
