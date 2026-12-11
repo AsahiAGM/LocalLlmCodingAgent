@@ -12,7 +12,7 @@
 - **Related Task IDs:** TASK-01, TASK-02, TASK-03, TASK-04
 - **Related Decision IDs:** Not Applicable — the TASK-04 AC-12 exception is a PM decision recorded in the conversation; no repository Decision ID was assigned.
 - **Priority:** Normal
-- **Task Status:** ReadyForAssignment
+- **Task Status:** NotStarted
 - **Created:** 2026-12-11
 - **Last Updated:** 2026-12-11
 
@@ -20,9 +20,11 @@
 
 PM has verified that this Formal Task Assignment is registered in the repository.
 
-The current Task Status is `ReadyForAssignment`.
+PM has formally assigned TASK-05 to DD/PD.
 
-Formal assignment and execution authorization have not yet been issued. DD/PD must not begin execution until PM explicitly issues both.
+The current Task Status is `NotStarted`.
+
+Execution authorization has not yet been issued. DD/PD must not begin any TASK-05 execution until PM verifies that this updated Formal Task Assignment has been reflected in the repository and explicitly issues execution authorization.
 
 ## 2. Objective
 
@@ -271,13 +273,15 @@ After TASK-05 approval, PM performs the separate Plan Completion Evaluation and,
 ## 13. Authorization and Approval
 
 - **Assignment Authorized By:** PM
-- **Authorization Reference:** PM Formal Assignment — TASK-05 — 2026-12-11
+- **Authorization Reference:** PM Instruction — TASK-05 Formal Assignment — 2026-12-11
+- **Formal Assignment Status:** Issued
+- **Execution Authorization:** Not Yet Issued
 - **Additional Approval Required Before Execution:** Yes
-- **Approval Reference:** PM verification of repository registration, transition to `ReadyForAssignment`, and subsequent explicit formal assignment and execution authorization.
+- **Approval Reference:** PM verification that the updated Formal Task Assignment has been reflected in the repository, followed by a separate explicit execution authorization.
 
-The PM must verify repository registration before formally assigning the Task.
+Formal assignment authorizes DD/PD to undertake TASK-05 only after PM separately issues execution authorization.
 
-No execution is authorized by the creation or commitment of this document alone.
+Until execution authorization is explicitly issued, DD/PD must not modify README.md, create commits, push changes, or perform other TASK-05 execution activities.
 
 ## 14. PM Notes
 
