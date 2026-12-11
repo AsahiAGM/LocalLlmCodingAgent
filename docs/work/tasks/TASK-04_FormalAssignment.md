@@ -11,7 +11,7 @@
 - **Related Task IDs:** TASK-01, TASK-02, TASK-03, TASK-05
 - **Related Decision IDs:** PM-TD-16, PM-TD-17, CI-01, CI-02, CI-03
 - **Priority:** Normal
-- **Task Status:** ReadyForAssignment
+- **Task Status:** NotStarted
 - **Created:** 2026-12-11
 - **Last Updated:** 2026-12-11
 
