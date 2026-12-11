@@ -12,7 +12,7 @@
 - **Related Task IDs:** TASK-01, TASK-02, TASK-03, TASK-04
 - **Related Decision IDs:** Not Applicable — the TASK-04 AC-12 exception is a PM decision recorded in the conversation; no repository Decision ID was assigned.
 - **Priority:** Normal
-- **Task Status:** PendingRegistration
+- **Task Status:** ReadyForAssignment
 - **Created:** 2026-12-11
 - **Last Updated:** 2026-12-11
 
