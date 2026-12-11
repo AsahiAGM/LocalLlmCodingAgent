@@ -12,17 +12,17 @@
 - **Related Task IDs:** TASK-01, TASK-02, TASK-03, TASK-04
 - **Related Decision IDs:** Not Applicable — the TASK-04 AC-12 exception is a PM decision recorded in the conversation; no repository Decision ID was assigned.
 - **Priority:** Normal
-- **Task Status:** PendingRegistration
+- **Task Status:** ReadyForAssignment
 - **Created:** 2026-12-11
 - **Last Updated:** 2026-12-11
 
 ### 1.1 Task Registration and Assignment Status
 
-This document is awaiting repository registration and PM verification.
+PM has verified that this Formal Task Assignment is registered in the repository.
 
-Its creation or commitment does not authorize execution.
+The current Task Status is `ReadyForAssignment`.
 
-The Task must progress through the prescribed registration and assignment process. Execution may begin only after PM has verified registration, formally assigned the Task, and explicitly issued execution authorization.
+Formal assignment and execution authorization have not yet been issued. DD/PD must not begin execution until PM explicitly issues both.
 
 ## 2. Objective
 
@@ -274,8 +274,6 @@ After TASK-05 approval, PM performs the separate Plan Completion Evaluation and,
 - **Authorization Reference:** PM Formal Assignment — TASK-05 — 2026-12-11
 - **Additional Approval Required Before Execution:** Yes
 - **Approval Reference:** PM verification of repository registration, transition to `ReadyForAssignment`, and subsequent explicit formal assignment and execution authorization.
-
-At the time this document is generated, its status is `PendingRegistration`.
 
 The PM must verify repository registration before formally assigning the Task.
 
