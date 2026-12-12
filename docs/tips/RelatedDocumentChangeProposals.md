@@ -562,3 +562,651 @@ Before modifying each target:
 Do not change the RPT model, role authority, approval policy, or Workflow semantics merely to accommodate a template.
 
 The purpose is to make the templates consistent with the existing project model while identifying genuine model gaps for separate consideration.
+
+---
+
+## 12. PlanProposal v0.3 — Additional Design Findings
+
+**Source:** PlanProposal Template Version 0.3 draft  
+**Status:** Proposed / Not Yet Approved  
+**Purpose:** Record additional design findings identified while restructuring the PlanProposal template. These findings supplement the proposals above and do not independently authorize changes to project policy, RPT definitions, or Workflow behavior.
+
+### 12.1 Separation of Proposal Content and Runtime Metadata
+
+The PlanProposal revision identified the need to distinguish three information layers:
+
+1. **Proposal Identity and Content Payload**
+   - Information that constitutes the submitted proposal.
+   - Immutable after submission.
+   - Any correction requires a new Proposal Revision.
+
+2. **Runtime Metadata**
+   - Proposal lifecycle status.
+   - Submission events.
+   - Approval and decision references.
+   - Revision history.
+   - Registration and processing information.
+
+3. **Rendered Views**
+   - Human-readable representations generated from proposal content and authoritative Runtime records.
+   - Must not become independent sources of truth.
+
+The proposal document should not be the authority for its own approval status or lifecycle state.
+
+The Runtime should maintain authoritative lifecycle and approval information. A rendered document may display this information, but changing the rendered representation must not change the underlying records.
+
+**Related targets:**
+- `docs/templates/PlanProposal.md`
+- `docs/DocumentationGovernance.md`
+- `docs/architecture/WorkflowSpecification.md`
+- Future Runtime and Artifact specifications
+
+### 12.2 Approval Integrity and Content Identity
+
+Approval must identify the exact submitted proposal content to which the decision applies.
+
+The authoritative approval record should reference at least:
+
+- Plan ID
+- Proposal Revision
+- Approved content identity or digest
+- Decision or Approval Record ID
+- Approver
+- Decision
+- Applicable conditions
+
+The digest scope should distinguish immutable proposal content from Runtime metadata.
+
+However, the following details remain unresolved and require a separate technical specification:
+
+- Canonical serialization rules.
+- Character encoding and line-ending normalization.
+- Field and collection ordering.
+- Whether creation metadata such as Prepared By and Prepared Date is included in the digest.
+- How template-version changes affect digest calculation.
+- How rendered views are excluded from or related to the digest.
+
+The template must not imply that a digest is technically reliable until these rules are defined.
+
+Digest generation and verification should be implemented by Runtime, not delegated solely to LLM interpretation.
+
+**Related targets:**
+- `docs/architecture/WorkflowSpecification.md`
+- Approval and Decision Record specifications
+- Future Runtime architecture and schema specifications
+
+### 12.3 Proposal Revision, Plan Revision, and Template Version
+
+Three different version concepts must remain distinguishable:
+
+| Version | Meaning |
+|---|---|
+| Proposal Revision | Revision of a submitted or draft Plan Proposal |
+| Plan Revision | Revision of the official Plan after approval |
+| Template Version | Version of the document structure used to create the proposal |
+
+These values must not be treated as interchangeable.
+
+The relationship between Proposal Revision and official Plan Revision must be explicitly defined.
+
+In particular, the project must determine:
+
+- Whether the initial approved Proposal Revision establishes the initial Plan Revision.
+- How subsequent approved proposal changes produce a new Plan Revision.
+- Whether a Proposal Revision can exist without changing the official Plan.
+- How approval records identify the exact Proposal Revision and resulting Plan Revision.
+
+The current template draft uses an integer Proposal Revision, but this is a proposed convention rather than an established project-wide versioning rule.
+
+**Related targets:**
+- `docs/architecture/RequestPlanTaskModel.md`
+- `docs/architecture/WorkflowSpecification.md`
+- `docs/DocumentationGovernance.md`
+
+### 12.4 Logical ID Continuity Across Revisions
+
+Local identifiers require two separate concepts:
+
+1. **Uniqueness scope:** The scope in which an identifier must be unique.
+2. **Logical continuity:** Whether an identifier continues to represent the same logical item across revisions.
+
+For example, a Task Candidate may retain its Candidate ID across Proposal Revisions when it continues to represent substantially the same unit of work.
+
+Therefore, uniqueness rules must not accidentally prohibit legitimate ID continuity across revisions.
+
+The project should define:
+
+- Which IDs are local to a Plan.
+- Which IDs are persistent across revisions.
+- When an existing ID may be retained.
+- When a new ID is required.
+- How withdrawn, superseded, or replaced items remain traceable.
+- How references distinguish a historical revision from the current logical item.
+
+A qualified reference format such as:
+
+`[Plan ID]@[Proposal Revision]#[Local ID]`
+
+may be useful for identifying a specific historical item. However, this format should remain a proposal until a common project-wide reference convention is approved.
+
+**Related targets:**
+- `docs/architecture/RequestPlanTaskModel.md`
+- `docs/DocumentationGovernance.md`
+- `docs/templates/README.md`
+- Future Common ID and Reference specification
+
+### 12.5 Request Preservation and Requirement Traceability
+
+The proposal should preserve the original Request separately from the proposal author's interpretation.
+
+These serve different purposes:
+
+- Original Request: authoritative record of the user's instruction.
+- Request Interpretation: the proposal author's understanding.
+- Requirement: a structured obligation derived from the Request.
+- Plan Acceptance Criterion: a verifiable condition used to evaluate the Plan's outcome.
+
+Duplicating the original Request text in the proposal may support manual handoff, but the source Request artifact must remain authoritative.
+
+The project should decide whether the original text is:
+- Embedded in the proposal as a convenience copy.
+- Retrieved through a stable artifact reference.
+- Rendered from the authoritative Request artifact.
+
+If a copy is embedded, its relationship to the original must be clear, and it must not silently diverge from the source.
+
+Requirement-to-PAC traceability should be checked mechanically where possible. Requirements that cannot be independently verified must have an explicit rationale rather than being silently omitted.
+
+The exact relationship between Requirement, PAC, and Verification must remain consistent across the RPT model, templates, and Validator rules.
+
+**Related targets:**
+- `docs/architecture/RequestPlanTaskModel.md`
+- `docs/templates/PlanProposal.md`
+- Future Requirement and Acceptance Criteria specifications
+
+### 12.6 Candidate Lifecycle and Candidate-to-Task Lineage
+
+Task Candidates are provisional planning elements. They do not have execution authority.
+
+The proposal structure should distinguish:
+
+- Candidate proposal.
+- Candidate withdrawal.
+- Candidate supersession.
+- Formal Task creation.
+- Task registration.
+- Task assignment.
+- Execution authorization.
+
+A Candidate ID should remain traceable even after withdrawal or supersession.
+
+The promotion from a Task Candidate to a formal Task must preserve the source information and avoid unnecessary LLM regeneration of already-approved content.
+
+The TaskDefinition-to-TaskAssignment promotion should be treated as a controlled transformation:
+
+`Approved Task Candidate`
+`    -> TaskDefinition`
+`    -> TaskAssignment`
+`    -> Registration`
+`    -> Formal Assignment`
+
+The transformation should preserve approved information and record any changes explicitly.
+
+A TaskDefinition is a provisional formalization artifact; it must not itself authorize execution.
+
+A TaskAssignment is the formal assignment artifact and must preserve the source Candidate and TaskDefinition references.
+
+The exact registration and assignment state transitions remain governed by Workflow specifications.
+
+**Related targets:**
+- `docs/architecture/WorkflowSpecification.md`
+- `docs/templates/TaskDefinition.md`
+- `docs/templates/TaskAssignment.md`
+- Candidate-to-Task mapping specification
+
+### 12.7 External Decisions and Proposal Recommendations
+
+A Plan Proposal contains recommendations, not authoritative decisions.
+
+The following information should be distinguished:
+
+- Proposed priority.
+- Proposed exclusion.
+- Proposed technical approach.
+- Proposed approval or escalation point.
+- PM evaluation.
+- Authorized decision.
+- Approval record.
+
+PM confirmation and approval outcomes should be maintained in authoritative external records rather than mutable fields inside an immutable submitted proposal.
+
+The proposal may identify decisions requested from PM, but it must not claim that a decision has been made.
+
+Decision identifiers should follow the common project-wide ID convention.
+
+The proposed `DRQ` prefix for decision requests and `OPN` for open items should be evaluated as part of common ID standardization. Their introduction in one template must not independently establish project-wide naming policy.
+
+**Related targets:**
+- `docs/templates/ApprovalRequest.md`
+- Decision Record specification
+- `docs/DocumentationGovernance.md`
+- Common ID and Vocabulary specification
+
+### 12.8 Manual Handoff and Future ToolCalling Compatibility
+
+The current development process is manually orchestrated. Runtime automation is a future capability.
+
+Templates and artifacts should therefore support both:
+
+1. **Manual operation**
+   - A human transfers the relevant document and references between roles.
+   - Roles can understand the artifact without relying on hidden Runtime state.
+   - Required information is explicit enough for independent review.
+
+2. **Runtime-driven operation**
+   - Runtime retrieves structured information.
+   - Renderer generates canonical human-readable documents.
+   - Validator checks structural and relational constraints.
+   - Runtime manages registration, state transitions, and handoff.
+
+The manual process should act as a practical test of future automation boundaries.
+
+A user manually performing a Runtime responsibility during the current development phase does not mean that the responsibility permanently belongs to the user.
+
+The design should identify the responsible component or role independently of whether the operation is currently automated.
+
+**Related targets:**
+- `docs/architecture/WorkflowSpecification.md`
+- `docs/agents/AgentBaseContract.md`
+- Role-specific agent contracts
+- Future Runtime and ToolCalling specifications
+
+### 12.9 Renderer and Validator Responsibility Boundaries
+
+Renderer and Validator should be treated as distinct Runtime capabilities.
+
+**Renderer responsibilities:**
+- Convert canonical structured information into human-readable documents.
+- Generate overview tables from detailed records.
+- Display references and authoritative Runtime metadata.
+- Produce consistent document layouts from templates.
+
+**Validator responsibilities:**
+- Check required and conditional fields.
+- Detect unresolved placeholders.
+- Check ID uniqueness within defined scopes.
+- Resolve artifact references.
+- Verify traceability relationships.
+- Check dependency validity and cycles.
+- Check approval revision and digest consistency.
+- Verify required handoff information.
+
+The LLM may interpret ambiguous content and propose corrections, but mechanical constraints should be checked by deterministic tools whenever possible.
+
+Validation results should distinguish at least:
+- Errors that prevent progression.
+- Warnings requiring review.
+- Informational findings.
+
+The project must define which validation results block submission, approval, registration, assignment, or completion. A Validator finding must not independently grant or revoke decision authority unless the governing rules explicitly define that behavior.
+
+**Related targets:**
+- `docs/DocumentationGovernance.md`
+- `docs/templates/README.md`
+- Future Renderer and Validator specifications
+- Future Runtime architecture
+
+### 12.10 Deferred Common Specifications
+
+The PlanProposal v0.3 design intentionally does not attempt to define every shared machine-readable convention inside one template.
+
+The following should be handled as common specifications when their scope and dependencies are clear:
+
+| Specification | Intended responsibility |
+|---|---|
+| Common ID Specification | ID formats, scope, uniqueness, continuity, and references |
+| Common Vocabulary | Shared enumerated values and their meanings |
+| Field Definition Specification | Field types, requiredness, conditions, and validation rules |
+| Artifact Model | Artifact identity, revision, status, location, and relationships |
+| Evidence Model | Evidence identity, provenance, verification, and references |
+| Canonical Data Schema | Machine-readable representation and serialization rules |
+| Renderer Specification | Deterministic document generation |
+| Validator Specification | Mechanical validation rules and blocking behavior |
+
+These specifications should not be introduced prematurely merely to make one template appear fully machine-readable.
+
+The project should first identify shared requirements across multiple artifacts, then define common structures that reduce duplication without creating unnecessary complexity.
+
+### 12.11 Additional Review Findings and Open Questions
+
+The following issues were identified during the v0.3 restructuring and should be considered in subsequent reviews:
+
+| ID | Finding / Question | Proposed Handling |
+|---|---|---|
+| PP30-01 | Prepared By and Prepared Date may be creation metadata rather than digest-bearing proposal content. | Define digest inclusion rules separately. |
+| PP30-02 | Original Request text is duplicated when the source artifact is also referenced. | Decide whether embedding is required for manual handoff or should be a rendered convenience. |
+| PP30-03 | Requirement-to-PAC coverage wording should be consistent across sections. | Standardize the rule and its exception conditions. |
+| PP30-04 | Fields use values such as Yes/No/Conditional and Proposed/Withdrawn/Superseded before a common vocabulary is defined. | Identify provisional values and migrate to common vocabulary later. |
+| PP30-05 | Expected Deliverables are not yet represented by a common structured Artifact model. | Defer detailed Deliverable IDs until the Artifact Model is defined. |
+| PP30-06 | Verification activities and evidence requirements are partly expressed as prose. | Improve structure when the common Evidence Model is available. |
+| PP30-07 | Validator examples do not yet distinguish universal validation rules from Plan-specific additional rules. | Define validation rule ownership and scope in the Validator specification. |
+| PP30-08 | Qualified local references are not yet a project-wide convention. | Defer final syntax to the Common ID and Reference specification. |
+| PP30-09 | Decision Request IDs may overlap conceptually with external Approval or Decision Records. | Define whether a separate Decision Request artifact is necessary. |
+| PP30-10 | A manual workflow needs visible lifecycle information even before Runtime exists. | Define a temporary manual record or handoff convention without making the proposal payload mutable. |
+
+### 12.12 Scope and Approval Boundary
+
+This section records design findings and proposals derived from the PlanProposal v0.3 drafting process.
+
+It does not:
+- Approve PlanProposal v0.3.
+- Establish a new RPT entity.
+- Change existing role authority.
+- Grant execution authority to Task Candidates or TaskDefinitions.
+- Authorize changes to approval policy.
+- Establish project-wide ID formats or enumerated vocabularies.
+- Approve a Runtime architecture or implementation.
+
+Each proposed change must be evaluated against the current authoritative documents before implementation.
+
+The overall documentation consistency review should determine whether these findings are already addressed, conflict with existing rules, or require separate decisions.
+
+---
+
+---
+
+## 13. PlanProposal v0.3 Review Findings
+
+**Source:** Independent reviews of PlanProposal Template Version 0.3  
+**Status:** Findings Consolidated / Proposed  
+**Purpose:** Record additional findings from independent reviews. These findings supplement Section 12 and do not independently approve changes to the PlanProposal template or governing project specifications.
+
+### 13.1 Input Data and Rendered Document Separation
+
+The review identified ambiguity between the canonical information authored by an agent and the human-readable Markdown representation.
+
+The project must distinguish:
+
+1. **Canonical Input**
+   - Structured information authored or modified by an agent.
+   - The authoritative data used by Runtime and Validator.
+   - Must have explicitly defined fields, types, and relationships.
+
+2. **Rendered Document**
+   - Human-readable representation generated by Renderer.
+   - May include derived summaries, indexes, and Runtime metadata.
+   - Must not become an independent source of truth.
+
+3. **Authoring Interface**
+   - The mechanism through which an agent or human supplies or modifies canonical information.
+   - May initially be Markdown-based for manual operation.
+   - Must not be confused with the final rendered representation.
+
+The project must decide whether the initial implementation uses:
+- Markdown as both authoring format and canonical representation.
+- Structured YAML or JSON as canonical input, with Markdown generated by Renderer.
+- A transitional approach supporting both.
+
+The long-term architecture should avoid requiring LLMs to manually maintain redundant rendered views.
+
+**Related targets:**
+- `docs/templates/PlanProposal.md`
+- Template Governance
+- Future Canonical Data Schema
+- Renderer and Runtime specifications
+
+### 13.2 Single Source of Truth for Relationships
+
+The review identified redundant relationship fields that can represent the same logical relationship from opposite directions.
+
+Examples include:
+
+- Requirement-to-PAC relationships.
+- PAC-to-Verification relationships.
+- Task Candidate-to-Verification relationships.
+
+If both sides are independently authored, inconsistent references can occur.
+
+The project should define one authoritative direction for each relationship.
+
+For example:
+
+- Verification records reference the PACs and Task Candidates they verify.
+- PAC and Task Candidate reverse references are derived by Runtime.
+- Rendered overview tables are generated from the authoritative relationship records.
+
+A Field Definition specification should identify, for every relationship:
+
+- Authoritative field.
+- Referenced entity type.
+- Cardinality.
+- Whether the relationship is authored or derived.
+- Validation requirements.
+- Behavior when the referenced entity is withdrawn or superseded.
+
+The principle is to store each logical relationship once whenever practical.
+
+### 13.3 Conditional Requirements and Validator Rules
+
+Examples in templates must not be mistaken for mandatory validation rules.
+
+Conditional requirements should be explicitly defined.
+
+Examples identified during the review:
+
+- If `Clarification Required = Yes`, at least one corresponding Decision Request must exist.
+- If an Open Item has a blocking scope of Plan Approval, an associated Decision Request must exist.
+- If Proposed Exclusions are present, the required decision or approval references must be provided.
+- A `Verified` status must have supporting evidence.
+- Required relationships must resolve to existing artifacts.
+
+The project should distinguish:
+
+- Required fields.
+- Conditionally required fields.
+- Optional fields.
+- Derived fields.
+- Prohibited combinations.
+
+Validator rules should have stable Rule IDs and define:
+
+| Attribute | Purpose |
+|---|---|
+| Rule ID | Stable identifier for the rule |
+| Target | Artifact, field, or relationship being checked |
+| Condition | When the rule applies |
+| Severity | Error, Warning, or Information |
+| Failure Message | Deterministic explanation |
+| Blocking Stage | Whether failure blocks submission, approval, registration, assignment, or completion |
+
+A Validator finding must not independently grant approval or execution authority.
+
+### 13.4 Placeholder Syntax and Detection
+
+A template containing placeholders requires a deterministic placeholder convention.
+
+The current use of multiple forms, such as `[REQ-ID]`, `[Proposed value]`, and `[Role]`, makes reliable detection difficult.
+
+The project should define:
+
+- One canonical placeholder syntax.
+- Escaping rules for literal text that resembles a placeholder.
+- Whether optional fields use a distinct placeholder form.
+- How unresolved placeholders are detected.
+- Which lifecycle stages prohibit unresolved placeholders.
+
+Qualified references and ordinary bracketed prose must not be accidentally interpreted as unresolved placeholders.
+
+Placeholder detection should be performed mechanically rather than relying exclusively on LLM judgment.
+
+### 13.5 Prepared Date and Submission Events
+
+Creation metadata and submission events represent different facts.
+
+The project must distinguish:
+
+- Proposal preparation or revision creation date.
+- Finalization date.
+- Submission event timestamp.
+- Approval decision timestamp.
+
+If Prepared Date remains in immutable proposal content, its meaning must be explicitly defined, such as the date on which that Proposal Revision was created.
+
+If it instead represents submission time, it belongs in Runtime metadata.
+
+The digest scope must be consistent with this decision.
+
+### 13.6 Common Vocabulary and Structured Scope Types
+
+Shared enumerated values should be defined centrally rather than independently by each template.
+
+Examples include:
+
+- Priority.
+- Likelihood.
+- Impact.
+- Verification status.
+- Candidate status.
+- Issue status.
+
+Values that combine a category with an identifier should not be modeled as a single enum.
+
+For example, a blocking scope should be represented conceptually as:
+
+- `scope_type`: `PlanApproval`, `SpecificTaskCandidate`, or `None`.
+- `target_candidate_id`: required only when the scope type is `SpecificTaskCandidate`.
+
+The exact vocabulary and field names remain subject to the Common Vocabulary and Field Definition specifications.
+
+### 13.7 Revision-Qualified Reference Rules
+
+Qualified references should identify a specific immutable revision.
+
+The project should establish the following principles:
+
+- A reference to a revision must identify that revision explicitly.
+- An alias such as `latest` should not be used in immutable approval or traceability records.
+- Historical references must remain resolvable after newer revisions are created.
+- Reference syntax must support different artifact types and revision schemes.
+- Identifier character restrictions or escaping rules must prevent delimiter ambiguity.
+
+The currently proposed format:
+
+`[Plan ID]@[Proposal Revision]#[Local ID]`
+
+is a candidate convention, not yet an approved universal reference format.
+
+The Common ID and Reference specification should define the final syntax.
+
+### 13.8 Plan ID Issuance and Proposal Lifecycle
+
+The timing of Plan ID issuance must be explicit.
+
+A Plan Proposal requires a stable identifier before formal approval if it is to be referenced by approval requests, review records, and Task Candidates.
+
+The project should decide whether:
+
+- Plan ID is allocated when the Request is accepted for planning.
+- Plan ID is allocated when the first Proposal is created.
+- Plan ID is allocated only when the Proposal is approved.
+
+If allocated before approval, the lifecycle must distinguish a proposed Plan from an approved official Plan.
+
+The identifier's existence must not be interpreted as evidence of Plan approval.
+
+### 13.9 Template Rules and Agent Instructions
+
+A large collection of Usage Rules may be useful as a comprehensive specification but inefficient as a direct LLM instruction set.
+
+The project should distinguish:
+
+1. **Template Structure**
+   - Defines the artifact's fields and organization.
+
+2. **Template Governance**
+   - Defines authoring rules, immutability, rendering, and lifecycle constraints.
+
+3. **Agent Instructions**
+   - Defines the limited set of actions and constraints an agent must follow for a particular operation.
+
+4. **Validator Rules**
+   - Defines deterministic checks and failure conditions.
+
+Rules should have stable identifiers so that:
+- Validator messages can refer to the exact rule.
+- Agent instructions can reference authoritative rules without duplicating their full text.
+- Rule changes can be traced across template versions.
+
+Design principles such as manual-handoff compatibility and future ToolCalling support belong in governance or architecture documents, not in a long list of field-authoring instructions.
+
+### 13.10 Structured Deliverables and Evidence
+
+Free-text descriptions remain useful for explaining implementation intent, but they are insufficient as the sole representation when Runtime must verify whether expected outputs have been produced.
+
+The project should eventually distinguish:
+
+- Human-readable description.
+- Expected Artifact reference or identifier.
+- Artifact type.
+- Expected location or naming convention.
+- Required evidence.
+- Verification condition.
+
+However, detailed Deliverable IDs and Evidence IDs should be introduced only after the shared Artifact and Evidence models are defined.
+
+The project should avoid prematurely introducing separate identifiers that duplicate existing artifact identities.
+
+### 13.11 Common Specifications Before Schema Finalization
+
+The independent reviews support moving toward machine-readable canonical data and deterministic validation.
+
+However, JSON Schema or equivalent formal schemas should not be finalized before shared definitions are sufficiently stable.
+
+Recommended dependency order:
+
+1. Define common ID and reference rules.
+2. Define common vocabulary.
+3. Define field types, requiredness, and relationship ownership.
+4. Define Artifact and Evidence models.
+5. Define canonical data structures.
+6. Define Renderer and Validator contracts.
+7. Create artifact-specific schemas and templates.
+
+This sequence is intended to prevent individual templates from independently establishing incompatible conventions.
+
+### 13.12 Lightweight Profiles and Practical Validation
+
+A comprehensive template may impose unnecessary overhead on small Requests.
+
+The project should investigate lightweight profiles that define which sections and rules apply to different planning scopes.
+
+A profile must not silently weaken mandatory project-wide governance requirements.
+
+The effectiveness of profiles should be evaluated through actual agent-generated proposals.
+
+The project should observe:
+- Empty or low-information sections.
+- Repeated or contradictory information.
+- Unresolved placeholders.
+- Incorrect or missing references.
+- Invalid status combinations.
+- Excessive generation and review overhead.
+- Human interventions required to correct the output.
+
+Template quality should be evaluated using actual generated artifacts and observed failure patterns, not only by reviewing the template itself.
+
+### 13.13 Review Disposition
+
+The findings in this section are proposals for subsequent design work.
+
+They do not:
+- Approve PlanProposal v0.3.
+- Authorize immediate JSON Schema implementation.
+- Establish a canonical YAML or JSON format.
+- Establish a universal ID or reference convention.
+- Approve a new RPT entity.
+- Change current approval or execution authority.
+
+The next design phase should resolve shared data definitions and authoring/rendering boundaries before committing to a canonical schema.
+
+---
