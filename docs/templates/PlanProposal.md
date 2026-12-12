@@ -52,6 +52,10 @@ A rendered view may display this external information, but it must not be writte
 
 Approval applies to the exact Proposal Identity and Content Payload identified by the authoritative approval record.
 
+The content digest must cover the complete Proposal Identity and complete Content Payload. It must exclude all Runtime-managed external information listed in this section.
+
+The digest calculation and canonicalization method are defined by the applicable integrity and canonical data specifications.
+
 ---
 
 ## 2. Source Request and Requirements
@@ -96,6 +100,7 @@ Rules:
 - A materially changed, withdrawn, or replaced Requirement must remain traceable to its preceding identity.
 - Requirements must not be silently omitted during revision.
 - Each Requirement must be covered by one or more Plan Acceptance Criteria (PAC), or have an explicit rationale explaining why it is not independently represented.
+- `Proposed Priority` must use one of the provisional values `Low`, `Medium`, `High`, `Critical`, or `Unknown`. The Validator must reject other values.
 
 Requirements are distinct from PACs, Verification Activities, and Task Candidates.
 
@@ -229,17 +234,25 @@ A Task Candidate:
 - Does not have execution authority.
 - Must not be executed merely because the Proposal or Plan has been approved.
 
-### 6.1 Task Candidate Overview — Derived View
+6.1 Task Candidate Overview — Rendering Instruction
 
-This section is a derived presentation view generated from the canonical Task Candidate records in Section 6.2.
+This overview is a derived view generated from the canonical Task Candidate records.
 
-**The Proposal author must not independently author or maintain this section.**
+It must not be included in the submitted Proposal source document.
 
-When a Renderer is unavailable, this section may be omitted from the submitted source document. If manually displayed, it must be clearly identified as a derived summary of Section 6.2 and must not be treated as authoritative data.
+When a human-readable overview is needed during manual operation, it must be generated outside the submitted Proposal, either as a separate artifact or as a rendered viewing copy.
 
-| Candidate ID | Title | Proposed Role | Proposed Priority | Proposed Status |
-|---|---|---|---|---|
-| `{{GENERATED_FROM_SECTION_6_2}}` | | | | |
+Any such viewing copy must:
+
+Identify its exact source Proposal reference, using the format [PLAN-ID]@[PROPOSAL-REVISION].
+
+Be explicitly marked as Non-Authoritative View.
+
+Not be treated as an independent source of truth.
+
+Not be modified independently of its canonical source data.
+
+The submitted Proposal must contain only the canonical Task Candidate records.
 
 ### 6.2 Task Candidate Details — Canonical Content
 
@@ -251,7 +264,7 @@ For each Task Candidate, provide one record.
 |---|---|
 | Candidate ID | `TC-01` |
 | Title | `{{TITLE}}` |
-| Proposed Status | `{{PROPOSED_WITHDRAWN_SUPERSEDED}}` |
+| Proposed Status | `{{PROPOSED}}` |
 | Supersedes Candidate ID | `{{CANDIDATE_ID_OR_NA}}` |
 | Objective | `{{OBJECTIVE}}` |
 | Proposed Role | `{{ROLE}}` |
@@ -260,7 +273,6 @@ For each Task Candidate, provide one record.
 | Proposed Acceptance Conditions | `{{ACCEPTANCE_CONDITIONS}}` |
 | Internal Dependencies | `{{CANDIDATE_IDS_OR_NA}}` |
 | External Dependencies | `{{DEPENDENCY_IDS_OR_NA}}` |
-| Proposed Verification Activities | `{{VERIFICATION_IDS}}` |
 | Affected Components | `{{COMPONENT_IDS_OR_NA}}` |
 | Proposed Escalation Conditions | `{{ESCALATION_CONDITIONS}}` |
 | Proposed Stop Conditions | `{{STOP_CONDITIONS}}` |
@@ -284,10 +296,14 @@ Rules:
 - The same logical Candidate should retain its ID across Proposal Revisions.
 - A new ID is required when the candidate's meaning or responsibility boundary changes substantially.
 - `Proposed Status` must be one of `Proposed`, `Withdrawn`, or `Superseded`.
+- In the initial Proposal Revision (`Proposal Revision = 1`), all Task Candidates must have `Proposed Status = Proposed`. The Validator must reject `Withdrawn` or `Superseded` in the initial revision.
 - Withdrawn and superseded Candidates must remain traceable and must not be silently deleted.
 - `Supersedes Candidate ID` identifies the preceding Candidate when applicable.
 - Proposed stop and escalation conditions must not weaken project-wide rules.
 - A formal Task must preserve its source Request ID, Plan ID, Proposal Revision, and Candidate ID.
+- `Proposed Priority` must use one of the provisional values `Low`, `Medium`, `High`, `Critical`, or `Unknown`. The Validator must reject other values.
+
+These Priority values are provisional and will be governed by the project-wide Common Vocabulary when it is established.
 
 ### 6.3 Task Decomposition Rationale
 
@@ -476,7 +492,9 @@ At minimum, the Validator must check:
 - Required fields are present.
 - Local IDs are unique within their defined scope.
 - References resolve.
-- PAC-to-Requirement coverage is valid.
+- Every Requirement ID defined in Section 2.3 must be referenced by at least one PAC's Related Requirement IDs in Section 7.
+- The Validator must identify Requirements that are not referenced by any PAC.
+- Reverse Requirement-to-PAC listings, if generated, must be derived from the PAC-to-Requirement relationships.
 - VER-to-PAC and VER-to-Candidate references are valid.
 - Verified facts have relevant Evidence References.
 - Candidate dependencies are valid and acyclic.
@@ -576,7 +594,7 @@ The rules in this section are local template conventions. They do not establish 
 
 ### 12.1 Decision Requests
 
-| Decision Request ID | Question / Confirmation Required | Related IDs | Required Decision Authority |
+| Decision Request ID | Question / Confirmation Required | Related IDs | Proposed Decision Authority |
 |---|---|---|---|
 | DRQ-01 | `{{DECISION_OR_CONFIRMATION_REQUIRED}}` | `{{RELATED_IDS}}` | `{{AUTHORITY}}` |
 
@@ -594,6 +612,12 @@ The Validator must check these conditions and confirm that each has a correspond
 A DRQ must identify the matter requiring a decision and link to the relevant Requirement, Exclusion, Open Item, or other source item.
 
 The resulting decision must be recorded in an authoritative external Decision or Approval Record. It must not be written back into the submitted Proposal Revision.
+
+The canonical relationship is recorded from DRQ to its related source items through `Related IDs`.
+
+Source items must not maintain reverse DRQ references. Any reverse listing of related DRQs must be generated as a derived view.
+
+`Proposed Decision Authority` is a recommendation only. Actual decision authority is determined by the applicable project governance rules.
 
 ### 12.2 Additional Notes
 
@@ -622,9 +646,9 @@ Do not use this section as an alternative location for Requirements, decisions, 
 15. Proposed exclusions, priorities, stop conditions, escalation conditions, and approval points are recommendations, not authorized decisions.
 16. Proposed stop and escalation conditions must not weaken mandatory project-wide rules.
 17. Required, Conditional, and Optional fields must be interpreted according to applicable field definitions and template governance rules.
-18. If a field is not applicable, use `N/A` and provide a reason where required. Do not use an empty value to conceal missing information.
+18. If a field is not applicable, use `N/A` when the reason is self-evident and no explanation is needed. Use `N/A: [Reason]` when an explanation is required. Applicable field definitions determine whether a reason is mandatory. Do not use an empty value to conceal missing information.
 19. Unknown and unverified information must be explicitly identified.
-20. No unresolved placeholder may remain in a Proposal submitted for review.
+20. No unresolved placeholder may remain in a Proposal submitted for review. The canonical placeholder syntax is `{{UPPER_SNAKE_CASE}}`. The Validator must detect unresolved placeholders using this syntax. Square brackets used in explanatory examples, qualified references, or ordinary prose are not placeholders. When the same placeholder name appears more than once, each occurrence is identified by its document location.
 21. The canonical relationships defined in this template are the authoritative relationships. Reverse listings and summaries are derived views.
 22. Section 6.1 is a derived view. It must not be independently authored or maintained as canonical content.
 23. Qualified references must identify an exact artifact revision.
